@@ -1,0 +1,363 @@
+{
+  "_comment": "Edit this file to change what the checker watches. See README.md. Only add legitimate shops; never add pokemonscenters.com or pokemonstoreus.com (fake sites).",
+  "lines": [
+    {
+      "id": "30th",
+      "name": "30th Celebration",
+      "queries": [
+        "30th celebration",
+        "30th celebration elite trainer box",
+        "30th celebration tin",
+        "30th celebration binder",
+        "30th celebration ultra premium",
+        "30th celebration booster bundle",
+        "30th celebration collection"
+      ],
+      "must_match_all": [
+        "30th",
+        "celebration"
+      ]
+    },
+    {
+      "id": "delta-reign",
+      "name": "Delta Reign (ME06)",
+      "queries": [
+        "delta reign",
+        "delta reign elite trainer box",
+        "delta reign booster",
+        "me06 delta reign"
+      ],
+      "must_match_all": [
+        "delta reign"
+      ]
+    },
+    {
+      "id": "flowing-fists",
+      "name": "Flowing Fists (ME07)",
+      "queries": [
+        "flowing fists",
+        "flowing fists elite trainer box",
+        "flowing fists booster"
+      ],
+      "must_match_all": [
+        "flowing fists"
+      ]
+    }
+  ],
+  "exclude_words": [
+    "japanese",
+    "chinese",
+    "korean",
+    "simplified",
+    "traditional",
+    "thai",
+    "indonesian",
+    "[jp]",
+    "(jp)",
+    " jp ",
+    "keychain",
+    "figurine",
+    "blind box",
+    "playmat",
+    "deck box",
+    "card sleeves",
+    "toploader",
+    "top loader",
+    "acrylic",
+    "magnetic",
+    "protector",
+    "graded",
+    "psa ",
+    "cgc ",
+    "bgs ",
+    "digital code",
+    "code card only",
+    "empty box",
+    "[the list]",
+    "portfolio",
+    "9-pocket",
+    "prerelease",
+    "pre-release",
+    "event",
+    "ticket",
+    "tournament",
+    "league"
+  ],
+  "near_msrp_tolerance": 1.2,
+  "msrp_reference": [
+    {
+      "type": "Pokémon Center ETB",
+      "match": [
+        "pokemon center",
+        "elite trainer"
+      ],
+      "msrp": 59.99
+    },
+    {
+      "type": "Ultra-Premium Collection",
+      "match_any": [
+        "ultra premium",
+        "ultra-premium",
+        "upc"
+      ],
+      "msrp": 179.99
+    },
+    {
+      "type": "Elite Trainer Box",
+      "match_any": [
+        "elite trainer",
+        " etb"
+      ],
+      "msrp": 49.99,
+      "line_overrides": {
+        "30th": 59.99
+      }
+    },
+    {
+      "type": "Booster Bundle",
+      "match": [
+        "booster bundle"
+      ],
+      "msrp": 26.99
+    },
+    {
+      "type": "Booster Box",
+      "match_any": [
+        "booster box",
+        "booster display",
+        "display box"
+      ],
+      "msrp": 161.64
+    },
+    {
+      "type": "Build & Battle",
+      "match_any": [
+        "build & battle",
+        "build and battle",
+        "build battle"
+      ],
+      "msrp": 21.99
+    },
+    {
+      "type": "3-Pack Blister",
+      "match_any": [
+        "3 pack blister",
+        "3-pack blister",
+        "3 pack",
+        "3-pack"
+      ],
+      "msrp": 13.99
+    },
+    {
+      "type": "Binder Collection",
+      "match": [
+        "binder"
+      ],
+      "msrp": 31.99
+    },
+    {
+      "type": "Mini Tin",
+      "match": [
+        "mini tin"
+      ],
+      "msrp": null
+    },
+    {
+      "type": "Tin",
+      "match": [
+        "tin"
+      ],
+      "msrp": 21.99
+    },
+    {
+      "type": "Sleeved Booster Pack",
+      "match": [
+        "sleeved"
+      ],
+      "msrp": 4.99
+    },
+    {
+      "type": "Single Pack Blister",
+      "match_any": [
+        "single pack blister",
+        "1 pack blister",
+        "checklane"
+      ],
+      "msrp": null
+    },
+    {
+      "type": "Booster Pack",
+      "match": [
+        "booster pack"
+      ],
+      "msrp": 4.99
+    }
+  ],
+  "shopify_shops": [
+    {
+      "id": "cromatcg",
+      "name": "CromaTCG",
+      "domain": "cromatcg.com",
+      "region": "Lehi, UT (local)"
+    },
+    {
+      "id": "stompinggrounds",
+      "name": "Stomping Grounds TCG",
+      "domain": "stompinggroundstcg.com"
+    },
+    {
+      "id": "commonlands",
+      "name": "Common Lands",
+      "domain": "common-lands.com"
+    },
+    {
+      "id": "cardpop",
+      "name": "CardPop USA",
+      "domain": "cardpopusa.com"
+    },
+    {
+      "id": "pkmncolosseum",
+      "name": "PKMN Colosseum",
+      "domain": "pkmncolosseum.com"
+    },
+    {
+      "id": "763collectibles",
+      "name": "763 Collectibles",
+      "domain": "763collectibles.com"
+    },
+    {
+      "id": "murphs",
+      "name": "Murph's Trading Cards",
+      "domain": "murphstradingcards.com"
+    },
+    {
+      "id": "ondeck",
+      "name": "On Deck TCG",
+      "domain": "ondecktcg.com"
+    },
+    {
+      "id": "bigpack",
+      "name": "Big Pack",
+      "domain": "shopbigpack.com"
+    },
+    {
+      "id": "ducksdugout",
+      "name": "Duck's Dugout",
+      "domain": "ducksdugout.com"
+    },
+    {
+      "id": "rlsports",
+      "name": "RL Sports Cards",
+      "domain": "rlsportscards.com"
+    },
+    {
+      "id": "boosterpack",
+      "name": "Booster Pack Cards",
+      "domain": "boosterpackcards.com"
+    },
+    {
+      "id": "meeples",
+      "name": "Meeples and Beyond",
+      "domain": "meeplesandbeyond.com"
+    },
+    {
+      "id": "gchobby",
+      "name": "GC Hobby",
+      "domain": "gchobby.com"
+    },
+    {
+      "id": "wyntercreek",
+      "name": "Wynter Creek Cards",
+      "domain": "wyntercreekcards.com"
+    },
+    {
+      "id": "quicktcg",
+      "name": "Quick TCG",
+      "domain": "quicktcg.com"
+    },
+    {
+      "id": "cbhobby",
+      "name": "CB Hobby",
+      "domain": "cbhobby.com"
+    },
+    {
+      "id": "cashcards",
+      "name": "Cash Cards Unlimited",
+      "domain": "cashcardsunlimited.com"
+    },
+    {
+      "id": "zulus",
+      "name": "Zulu's Games",
+      "domain": "zulusgames.com"
+    },
+    {
+      "id": "cnagames",
+      "name": "CNA Games",
+      "domain": "cnagames.com"
+    },
+    {
+      "id": "collectionrealm",
+      "name": "The Collection Realm",
+      "domain": "thecollectionrealm.com"
+    }
+  ],
+  "pinned_shopify_handles": [
+    {
+      "shop": "cromatcg",
+      "handle": "pokemon-me06-delta-reign-elite-trainer-box"
+    },
+    {
+      "shop": "cromatcg",
+      "handle": "pokemon-me06-delta-reign-pokemon-center-elite-trainer-box"
+    },
+    {
+      "shop": "cromatcg",
+      "handle": "pokemon-30th-celebration-mini-tin"
+    },
+    {
+      "shop": "cromatcg",
+      "handle": "pokemon-30th-celebration-tin"
+    }
+  ],
+  "raffle_pages": [
+    {
+      "id": "gamers-asylum",
+      "name": "Gamers Asylum",
+      "region": "Ogden, UT (local)",
+      "pages": [
+        "https://www.gamersasylumut.com/tcg-preorders",
+        "https://www.gamersasylumut.com/happening-now"
+      ]
+    }
+  ],
+  "pinned_forms": [
+    {
+      "shop": "gamers-asylum",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScjvfr6H26mmfS9Naqet0Ts73WbexNW_drmO9aMhDOv8pjYIw/viewform"
+    }
+  ],
+  "drawing_pages": [
+    {
+      "id": "walmart-draw",
+      "name": "Walmart Collectibles Drawing",
+      "url": "https://www.walmart.com/shop/collectibles/draw",
+      "kind": "walmart"
+    },
+    {
+      "id": "pc-upc-night",
+      "name": "Pokémon Center: 30th Celebration UPC (Night / Umbreon)",
+      "url": "https://www.pokemoncenter.com/product/10-10448-122",
+      "kind": "pokemoncenter"
+    },
+    {
+      "id": "pc-upc-day",
+      "name": "Pokémon Center: 30th Celebration UPC (Day / Espeon)",
+      "url": "https://www.pokemoncenter.com/product/10-10448-121",
+      "kind": "pokemoncenter"
+    }
+  ],
+  "blocked_domains": [
+    "pokemonscenters.com",
+    "pokemonstoreus.com"
+  ]
+}

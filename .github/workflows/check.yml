@@ -1,0 +1,52 @@
+name: Hourly check
+
+on:
+  schedule:
+    - cron: '7 * * * *'   # every hour at :07 (UTC clock; GitHub may start a few minutes late)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/data/**', 'README.md']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hourly-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Run checker (public pages only — never signs in, buys, or enters raffles)
+        id: check
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 checker/check.py
+
+      - name: Commit data only when something changed
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "raffle-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/status.json
+          git commit -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git pull --rebase --autostash || true
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -10,8 +10,7 @@
         "30th celebration tin",
         "30th celebration binder",
         "30th celebration ultra premium",
-        "30th celebration booster bundle",
-        "30th celebration collection"
+        "30th celebration booster bundle"
       ],
       "must_match_all": [
         "30th",
@@ -24,8 +23,7 @@
       "queries": [
         "delta reign",
         "delta reign elite trainer box",
-        "delta reign booster",
-        "me06 delta reign"
+        "delta reign booster"
       ],
       "must_match_all": [
         "delta reign"

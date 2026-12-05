@@ -59,8 +59,37 @@ def fetch(url, headers=None, want_final=False):
         return (text, r.geturl(), r.status) if want_final else text
 
 
-def fetch_json(url):
-    return json.loads(fetch(url, {"User-Agent": BROWSER_HEADERS["User-Agent"], "Accept": "application/json"}))
+import threading
+import time
+
+_pace_lock = threading.Lock()
+_last_req = [0.0]
+PACE_SECONDS = float(os.environ.get("SHOP_PACE_SECONDS", "1.0"))
+
+
+def fetch_json(url, paced=False):
+    """GET JSON. paced=True spaces requests out and backs off on HTTP 429 (Shopify rate limits)."""
+    hdrs = {"User-Agent": BROWSER_HEADERS["User-Agent"], "Accept": "application/json"}
+    delays = [5, 20, 45]
+    for attempt in range(len(delays) + 1):
+        if paced:
+            with _pace_lock:
+                wait = _last_req[0] + PACE_SECONDS - time.time()
+                if wait > 0:
+                    time.sleep(wait)
+                _last_req[0] = time.time()
+        try:
+            return json.loads(fetch(url, hdrs))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 430, 503) and attempt < len(delays):
+                ra = e.headers.get("Retry-After") if e.headers else None
+                try:
+                    pause = min(60, max(delays[attempt], float(ra))) if ra else delays[attempt]
+                except ValueError:
+                    pause = delays[attempt]
+                time.sleep(pause)
+                continue
+            raise
 
 
 # ---------------------------------------------------------------- products
@@ -102,7 +131,7 @@ def product_type(title, line_id, cfg):
 
 
 def shopify_product(shop, handle):
-    d = fetch_json(f"https://{shop['domain']}/products/{urllib.parse.quote(handle)}.js")
+    d = fetch_json(f"https://{shop['domain']}/products/{urllib.parse.quote(handle)}.js", paced=True)
     return d
 
 
@@ -144,36 +173,57 @@ def items_from_product(shop, p, cfg):
     return out
 
 
+def from_suggest(p):
+    """Turn a predictive-search result into the same shape as /products/<handle>.js (single price)."""
+    price = int(round(float(p.get("price") or 0) * 100))
+    return {"title": p.get("title", ""), "handle": p["handle"], "price": price, "available": p.get("available"),
+            "variants": [{"id": 0, "price": price, "available": p.get("available"), "title": ""}]}
+
+
 def check_shop(shop, cfg):
-    handles = set(h["handle"] for h in cfg.get("pinned_shopify_handles", []) if h["shop"] == shop["id"])
-    errors = 0
+    pinned = set(h["handle"] for h in cfg.get("pinned_shopify_handles", []) if h["shop"] == shop["id"])
+    found = {}
+    errors, good = 0, 0
     first_err = []
     for line in cfg["lines"]:
-        for q in line["queries"]:
+        for n, q in enumerate(line["queries"]):
             u = f"https://{shop['domain']}/search/suggest.json?" + urllib.parse.urlencode(
                 {"q": q, "resources[type]": "product", "resources[limit]": 10})
             try:
-                d = fetch_json(u)
-                for p in d["resources"]["results"]["products"]:
+                d = fetch_json(u, paced=True)
+                good += 1
+                prods = d["resources"]["results"]["products"]
+                for p in prods:
                     if classify_line(p.get("title", ""), cfg):
-                        handles.add(p["handle"])
+                        found[p["handle"]] = p
+                if n == 0 and len(prods) < 10:
+                    break  # the broad search already returned everything; skip narrower ones
             except Exception as e:
                 errors += 1
                 first_err.append(str(e)[:70])
     items = []
-    for h in sorted(handles):
+    for h in sorted(set(found) | pinned):
+        p = found.get(h)
+        need_variants = h in pinned or p is None or p.get("price_min") != p.get("price_max")
+        if not need_variants:
+            items += items_from_product(shop, from_suggest(p), cfg)
+            continue
         try:
             items += items_from_product(shop, shopify_product(shop, h), cfg)
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 errors += 1
                 first_err.append(str(e)[:70])
+                if p:
+                    items += items_from_product(shop, from_suggest(p), cfg)
         except Exception as e:
             errors += 1
             first_err.append(str(e)[:70])
-    total_q = sum(len(l["queries"]) for l in cfg["lines"])
-    ok = errors < total_q  # at least some searches worked
-    return items, ok, f"{len(items)} matching listings" + (f", {errors} request errors (e.g. {first_err[0]})" if errors else "")
+            if p:
+                items += items_from_product(shop, from_suggest(p), cfg)
+    status = "ok" if errors == 0 else ("partial" if good else "failed")
+    detail = f"{len(items)} matching listings" + (f", {errors} request errors (e.g. {first_err[0]})" if errors else "")
+    return items, status, detail
 
 
 # ---------------------------------------------------------------- raffles
@@ -317,6 +367,8 @@ def diff(prev, cur, cfg):
     ci = {i["id"]: i for i in cur["items"]}
     for k, i in ci.items():
         p = pi.get(k)
+        if i.get("stale"):
+            continue
         tag = "near MSRP" if i["tier"] == "near_msrp" else ("above MSRP" if i["tier"] == "markup" else "MSRP n/a")
         if p is None:
             if i["available"]:
@@ -397,7 +449,7 @@ def fingerprint(st):
         "items": sorted((i["id"], i["price"], i["available"], i["title"]) for i in st["items"]),
         "raffles": sorted((r["id"], r["state"], r.get("on_page_now")) for r in st["raffles"]),
         "drawings": sorted((d["id"], d["state"]) for d in st["drawings"]),
-        "sources": sorted((s["id"], s["ok"]) for s in st["sources"]),
+        "sources": sorted((s["id"], s.get("status", s["ok"])) for s in st["sources"]),
     }
     return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
 
@@ -415,20 +467,22 @@ def main():
             prev = None
     checked = now_iso()
     items, sources = [], []
-    with cf.ThreadPoolExecutor(6) as ex:
-        futs = {ex.submit(check_shop, s, cfg): s for s in cfg["shopify_shops"]}
-        for f, s in futs.items():
+    prev_items = (prev or {}).get("items", [])
+    with cf.ThreadPoolExecutor(4) as ex:
+        draw_f = [ex.submit(check_drawing, d, cfg) for d in cfg.get("drawing_pages", [])]
+        raffle_f = ex.submit(check_raffles, cfg)
+        for s in cfg["shopify_shops"]:  # one shop at a time, paced, to stay under Shopify rate limits
             try:
-                its, ok, detail = f.result()
+                its, status, detail = check_shop(s, cfg)
             except Exception as e:
-                its, ok, detail = [], False, f"error: {str(e)[:80]}"
-            if not ok and prev:  # keep last known listings, marked stale
-                its = [dict(i, stale=True) for i in prev.get("items", []) if i["shop"] == s["id"]]
+                its, status, detail = [], "failed", f"error: {str(e)[:80]}"
+            if status != "ok":  # keep last-known listings we couldn't re-read, marked stale
+                seen = {i["id"] for i in its}
+                its += [dict(i, stale=True) for i in prev_items if i["shop"] == s["id"] and i["id"] not in seen]
             items += its
             sources.append({"id": "shop:" + s["id"], "name": s["name"], "url": f"https://{s['domain']}",
-                            "ok": ok, "detail": detail, "kind": "shop"})
-        draw_f = [ex.submit(check_drawing, d, cfg) for d in cfg.get("drawing_pages", [])]
-        raffles, rsrc = check_raffles(cfg)
+                            "ok": status == "ok", "status": status, "detail": detail, "kind": "shop"})
+        raffles, rsrc = raffle_f.result()
         drawings = [f.result() for f in draw_f]
     sources += rsrc
     for d in drawings:

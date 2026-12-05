@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "last_checked": "2026-12-05T02:52:14Z",
+ "last_checked": "2026-12-05T02:54:05Z",
  "lines": [
   {
    "id": "30th",
@@ -31,7 +31,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-30th-celebration-booster-pack:0",
@@ -48,7 +49,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-booster-pack:0",
@@ -65,7 +67,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-booster-pack-me-30th-celebration:0",
@@ -82,7 +85,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-30th-celebration-booster-pack:0",
@@ -99,7 +103,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-knockout-collection:0",
@@ -116,7 +121,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:30th-celebration-knockout-collection:0",
@@ -133,7 +139,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-39th-celebration-mini-tin:0",
@@ -150,7 +157,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-knock-out-collection:0",
@@ -167,7 +175,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-mini-tin-mewtwo:0",
@@ -184,7 +193,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-knock-out-collection-me-30th-celebration:0",
@@ -201,7 +211,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-mini-tin-espeon-me-30th-celebration:0",
@@ -218,7 +229,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-mini-tin-mew-2-booster-packs-sticker-sheet-collectible-art-card-sealed:0",
@@ -235,7 +247,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-mini-tin-mewtwo-2-booster-packs-sticker-sheet-collectible-art-card-sealed:0",
@@ -252,7 +265,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-mini-tin-lapras:0",
@@ -269,7 +283,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-mini-tin-zapdos:0",
@@ -286,7 +301,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-mini-tin-night-pikachu:0",
@@ -303,7 +319,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-mini-tin-espeon:0",
@@ -320,7 +337,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:30th-celebration-mini-tin-mew-me-30th-celebration-30c:0",
@@ -337,7 +355,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-mini-tin-umbreon:0",
@@ -354,7 +373,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-79750bf459f97b70bb1b84b0:0",
@@ -371,7 +391,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-mini-tins-one-random-mini-tin-preorder-ships-early-october:0",
@@ -388,7 +409,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-knock-out-collection:0",
@@ -405,7 +427,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-knock-out-collection:0",
@@ -422,7 +445,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-knock-out-collection-eevee-foil-promo-card-2-booster-packs-plastic-coin-official-pokemon-trading-card-game-collectible-gift-set:0",
@@ -439,7 +463,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-knock-out-collection-box-pre-order-ships-on-or-around-9-16-26:0",
@@ -456,7 +481,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-tech-sticker-collection-lucario:0",
@@ -473,7 +499,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-battle-deck:49528967626979",
@@ -490,7 +517,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-battle-deck:49528967659747",
@@ -507,7 +535,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-poster-collection-box:0",
@@ -524,7 +553,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-30th-celebration-battle-deck-espeon-ex-me-30th-celebration-30c:0",
@@ -541,7 +571,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-30th-celebration-battle-deck-umbreon-ex-me-30th-celebration-30c:0",
@@ -558,7 +589,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-battle-deck-espeon-ex-me-30th-celebration:0",
@@ -575,7 +607,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-battle-deck-umbreon-ex-me-30th-celebration:0",
@@ -592,7 +625,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-battle-deck-espeon-ex-or-30th-celebration-battle-deck-umbreon-ex:53277903421722",
@@ -609,7 +643,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-battle-deck-espeon-ex-or-30th-celebration-battle-deck-umbreon-ex:53277903454490",
@@ -626,7 +661,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-battle-deck-umbreon-ex-ready-to-play-60-all-foil-card-deck-preorder-release-date-oct-30-2026:0",
@@ -643,7 +679,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cbhobby:pok-mon-tcg-30th-celebration-battle-deck:68312868323552",
@@ -660,7 +697,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cbhobby:pok-mon-tcg-30th-celebration-battle-deck:68312868356320",
@@ -677,7 +715,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-poster-collection-me-30th-celebration:0",
@@ -694,7 +733,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-30th-celebration-poster-collection:0",
@@ -711,7 +751,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-poster-collection:0",
@@ -728,7 +769,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-tech-sticker-collection:49374422991075",
@@ -745,7 +787,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-tech-sticker-collection:49374423023843",
@@ -762,7 +805,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-knock-out-collection-1:0",
@@ -779,7 +823,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-poster-collection-pre-order-ships-on-or-around-9-16-26:0",
@@ -796,7 +841,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-tech-sticker-collection-1-random-collection-pre-order-ships-on-or-around-9-16-26:0",
@@ -813,7 +859,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-alolan-exeggutor-tech-sticker-collection:0",
@@ -830,7 +877,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-poster-collection-3-foil-promo-cards-featuring-articuno-zapdos-moltres-double-sided-collector-poster-3-booster-packs:0",
@@ -847,7 +895,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-greninja-ex-box:0",
@@ -864,7 +913,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-ex-tin-sylveon-ex-international-version-me-30th-celebration:0",
@@ -881,7 +931,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-7ebab1915b100751b4888590:0",
@@ -898,7 +949,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-ex-box:49377741144291",
@@ -915,7 +967,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-ex-box:53204409712960",
@@ -932,7 +985,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-ex-box-random-artwork:0",
@@ -949,7 +1003,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-ex-box:49377741177059",
@@ -966,7 +1021,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-sylveon-ex-box:0",
@@ -983,7 +1039,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-ex-box:53204409745728",
@@ -1000,7 +1057,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-ex-tin:67623436976355",
@@ -1017,7 +1075,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-ex-tin:67623439466723",
@@ -1034,7 +1093,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-greninja-ex-box:0",
@@ -1051,7 +1111,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-sylveon-ex-box:0",
@@ -1068,7 +1129,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-greninja-ex-box-includes-foil-greninja-ex-promo-card-oversized-foil-card-4-pokemon-30th-celebration-booster-packs-trading-card-game-collectible-gift-set:0",
@@ -1085,7 +1147,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:pokemon-30th-celebration-ex-battle-deck-set-of-2:0",
@@ -1102,7 +1165,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-tin:52863141216576",
@@ -1119,7 +1183,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-figure-collection:52863141347648",
@@ -1136,7 +1201,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-booster-bundle:0",
@@ -1153,7 +1219,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-figure-collection-mew-me-30th-celebration-30c:0",
@@ -1170,7 +1237,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-figure-collection-mewtwo-me-30th-celebration-30c:0",
@@ -1187,7 +1255,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-30th-celebration-binder-collection-30c:0",
@@ -1204,7 +1273,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-mew-premium-collection:0",
@@ -1221,7 +1291,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-mewtwo-premium-collection:0",
@@ -1238,7 +1309,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:pokemon-30th-celebration-booster-bundle:0",
@@ -1255,7 +1327,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:preorder-pokemon-30th-celebration-mew-figure-collection:0",
@@ -1272,7 +1345,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:preorder-pokemon-30th-celebration-mewtwo-figure-collections:0",
@@ -1289,7 +1363,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-classic-collection-pack:0",
@@ -1306,7 +1381,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-binder-collection-me-30th-celebration:0",
@@ -1323,7 +1399,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-booster-bundle-me-30th-celebration:0",
@@ -1340,7 +1417,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-figure-collection-mew-me-30th-celebration:0",
@@ -1357,7 +1435,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-figure-collection-mewtwo-me-30th-celebration:0",
@@ -1374,7 +1453,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-30th-celebration-booster-bundle:0",
@@ -1391,7 +1471,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:30th-celebration-booster-bundle-me-30th-celebration-30c:0",
@@ -1408,7 +1489,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-30th-celebration-figure-collection-mew:0",
@@ -1425,7 +1507,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-30th-celebration-figure-collection-mewtwo:0",
@@ -1442,7 +1525,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-booster-bundle-pre-order-estimated-ship-date-10-2-26:0",
@@ -1459,7 +1543,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:30th-celebration-alolan-exeggutor-and-lucario-tech-sticker-collection-set-of-2:0",
@@ -1476,7 +1561,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-30th-celebration-booster-bundle-me-30th-celebration:0",
@@ -1493,7 +1579,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-547d940f96736330e6e6d74f:0",
@@ -1510,7 +1597,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-binder-collection:0",
@@ -1527,7 +1615,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-booster-bundle:0",
@@ -1544,7 +1633,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-tin:52863141249344",
@@ -1561,7 +1651,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:preorder-pokemon-30th-celebration-ditto-premium-collection:0",
@@ -1578,7 +1669,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-booster-bundle:0",
@@ -1595,7 +1687,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-sylveon-greninja-tins:0",
@@ -1612,7 +1705,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-ditto-premium-collection:0",
@@ -1629,7 +1723,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-binder-collection-1:0",
@@ -1646,7 +1741,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-figure-collection:53389128958234",
@@ -1663,7 +1759,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:30th-celebration-ex-box-set-of-2:0",
@@ -1680,7 +1777,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-30th-celebration-elite-trainer-box:0",
@@ -1697,7 +1795,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-elite-trainer-box:0",
@@ -1714,7 +1813,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-elite-trainer-box:0",
@@ -1731,7 +1831,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-elite-trainer-box-me-30th-celebration:0",
@@ -1748,7 +1849,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-elite-trainer-box:0",
@@ -1765,7 +1867,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-elite-trainer-box:0",
@@ -1782,7 +1885,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-pokemon-elite-trainer-box:0",
@@ -1799,7 +1903,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-elite-trainer-box-pre-order-estimated-to-ship-on-or-around-9-16-26:0",
@@ -1816,7 +1921,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:pokemon-30th-celebration-mini-tin-display:0",
@@ -1833,7 +1939,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-a415a503cae1b77f79f3444c:0",
@@ -1850,7 +1957,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-elite-trainer-box-pokemon-center:0",
@@ -1867,7 +1975,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-30th-celebration-pc-etb:0",
@@ -1884,7 +1993,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-ultra-premium-collection:49733977571555",
@@ -1901,7 +2011,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:pokemon-30th-celebration-ultra-premium-collection-day:0",
@@ -1918,7 +2029,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-ultra-premium-collection-day:0",
@@ -1935,7 +2047,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-ultra-premium-collection-day:0",
@@ -1952,7 +2065,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:30th-celebration-ultrapremium-collection-day-me-30th-celebration:0",
@@ -1969,7 +2083,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-30th-celebration-ultra-premium-collection:49733977604323",
@@ -1986,7 +2101,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-30th-celebration-ultra-premium-collection:0",
@@ -2003,7 +2119,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:30th-celebration-ultra-premium-collection-night:0",
@@ -2020,7 +2137,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-13662f62ac198f45bf39fd1b:0",
@@ -2037,7 +2155,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-booster-pack:0",
@@ -2054,7 +2173,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-booster-pack:50518463479966",
@@ -2071,7 +2191,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-knockout-collection:0",
@@ -2088,7 +2209,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-knock-out-collection:0",
@@ -2105,7 +2227,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863140954432",
@@ -2122,7 +2245,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-battle-deck-umbreon-ex:0",
@@ -2139,7 +2263,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-ex-tin:0",
@@ -2156,7 +2281,8 @@
    "msrp": 21.99,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863141019968",
@@ -2173,7 +2299,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863140987200",
@@ -2190,7 +2317,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863141183808",
@@ -2207,7 +2335,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863141052736",
@@ -2224,7 +2353,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863141085504",
@@ -2241,7 +2371,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863141118272",
@@ -2258,7 +2389,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863140921664",
@@ -2275,7 +2407,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-mini-tin-assorted-characters:0",
@@ -2292,7 +2425,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863140888896",
@@ -2309,7 +2443,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin:52863141151040",
@@ -2326,7 +2461,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "meeples:pokemon-30th-celebration-knockout-collection:0",
@@ -2343,7 +2479,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-poster-collection:0",
@@ -2360,7 +2497,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-tech-sticker-collection:0",
@@ -2377,7 +2515,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-battle-deck-umbreon-ex:0",
@@ -2394,7 +2533,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-poster-collection:0",
@@ -2411,7 +2551,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-867877c036814b046158b5c1:0",
@@ -2428,7 +2569,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-e2e7e5e8fa5d7c5f73c501ce:0",
@@ -2445,7 +2587,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:30th-celebration-poster-collection:0",
@@ -2462,7 +2605,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-poster-collection:0",
@@ -2479,7 +2623,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-binder-collection:0",
@@ -2496,7 +2641,8 @@
    "msrp": 31.99,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-30th-celebration-mini-tin-assorted-characters:0",
@@ -2513,7 +2659,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-knock-out-collection:0",
@@ -2530,7 +2677,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-sylveon-ex-box:0",
@@ -2547,7 +2695,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377285790",
@@ -2564,7 +2713,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377318558",
@@ -2581,7 +2731,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377351326",
@@ -2598,7 +2749,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377384094",
@@ -2615,7 +2767,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377416862",
@@ -2632,7 +2785,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377449630",
@@ -2649,7 +2803,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377482398",
@@ -2666,7 +2821,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377515166",
@@ -2683,7 +2839,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377547934",
@@ -2700,7 +2857,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin:48258377580702",
@@ -2717,7 +2875,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-ex-box:0",
@@ -2734,7 +2893,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-tech-sticker-collection-lucario:0",
@@ -2751,7 +2911,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-poster-collection:0",
@@ -2768,7 +2929,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-sylveon-ex-box:0",
@@ -2785,7 +2947,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-tin:67688550138176",
@@ -2802,7 +2965,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-tin:67688550105408",
@@ -2819,7 +2983,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-booster-bundle:0",
@@ -2836,7 +3001,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "gchobby:30th-celebration-greninja-ex-box:0",
@@ -2853,7 +3019,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "gchobby:30th-celebration-sylveon-ex-box:0",
@@ -2870,7 +3037,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-booster-pack:67818286186654",
@@ -2887,7 +3055,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-elite-trainer-box-msrp-stock:0",
@@ -2904,7 +3073,8 @@
    "msrp": 59.99,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-figure-collection:52863141380416",
@@ -2921,7 +3091,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-24697983ec5d0a4cabf9dcc4:0",
@@ -2938,7 +3109,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-greninja-ex-tin:0",
@@ -2955,7 +3127,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-sylveon-ex-tin:0",
@@ -2972,7 +3145,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-tin-sylveon:0",
@@ -2989,7 +3163,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-tin-sylveon-ex:0",
@@ -3006,7 +3181,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-booster-bundle:0",
@@ -3023,7 +3199,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-classic-collection-pack:0",
@@ -3040,7 +3217,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-sylveon-ex-box:0",
@@ -3057,7 +3235,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-greninja-ex-box:0",
@@ -3074,7 +3253,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-sylveon-ex-box:0",
@@ -3091,7 +3271,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-binder-collection:0",
@@ -3108,7 +3289,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-ditto-premium-collection:0",
@@ -3125,7 +3307,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-54e9c7281aee77c6a77f3ea6:0",
@@ -3142,7 +3325,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mew-figure-collection:0",
@@ -3159,7 +3343,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mewtwo-figure-collection:0",
@@ -3176,7 +3361,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-ditto-premium-collection-box:0",
@@ -3193,7 +3379,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-ditto-premium-collection:0",
@@ -3210,7 +3397,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-ditto-premium-collection:0",
@@ -3227,7 +3415,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-binder-collection:0",
@@ -3244,7 +3433,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-30th-celebration-ditto-premium-collection:0",
@@ -3261,7 +3451,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-figure-collection:53389128925466",
@@ -3278,7 +3469,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-binder-collection:0",
@@ -3295,7 +3487,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:30th-celebration-binder-collection-wave-2:0",
@@ -3312,7 +3505,8 @@
    "msrp": 31.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-f061bc43d8509e45df0f6677:0",
@@ -3329,7 +3523,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-ditto-premium-collection:0",
@@ -3346,7 +3541,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-booster-bundle:0",
@@ -3363,7 +3559,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-elite-trainer-box:0",
@@ -3380,7 +3577,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-booster-pack:67818286219422",
@@ -3397,7 +3595,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:30th-celebration-elite-trainer-box:0",
@@ -3414,7 +3613,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-elite-trainer-box:0",
@@ -3431,7 +3631,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-dc954ad3627518a362ab2997:0",
@@ -3448,7 +3649,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-elite-trainer-box:0",
@@ -3465,7 +3667,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-ditto-premium-collection:0",
@@ -3482,7 +3685,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-30th-celebration-elite-trainer-box-damaged-seal:0",
@@ -3499,7 +3703,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-554b004990208cc3dcdf7188:0",
@@ -3516,7 +3721,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:mega-expansion-30th-celebration-booster-box:0",
@@ -3533,7 +3739,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-mini-tin-display:0",
@@ -3550,7 +3757,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-elite-trainer-box:0",
@@ -3567,7 +3775,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-mini-tin-display:0",
@@ -3584,7 +3793,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-mini-tin-display:0",
@@ -3601,7 +3811,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:30th-celebration-elite-trainer-box-pokemon-center:0",
@@ -3618,7 +3829,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-cb32fcb4ad9ba14cc976d736:0",
@@ -3635,7 +3847,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-pokemon-center-elite-trainer-box:0",
@@ -3652,7 +3865,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-ultra-premium-collection-day:0",
@@ -3669,7 +3883,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-30th-celebration-ultra-premium-collection:0",
@@ -3686,7 +3901,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-ultra-premium-collection:52863141413184",
@@ -3703,7 +3919,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:30th-celebration-ultra-premium-collection-night-me-30th-celebration-30c:0",
@@ -3720,7 +3937,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-30th-celebration-ultra-premium-collection-night:0",
@@ -3737,7 +3955,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-2dbd1d2520a491df59fdbb8c:0",
@@ -3754,7 +3973,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:preorder-pokemon-30th-celebration-ultra-premium-collection-night:0",
@@ -3771,7 +3991,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-30th-celebration-ultra-premium-collection:52863141445952",
@@ -3788,7 +4009,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-30th-celebration-ultra-premium-collection-night:0",
@@ -3805,7 +4027,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:30th-celebration-ultra-premium-collection-day:0",
@@ -3822,7 +4045,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-a6bd1902547640d9c44de918:0",
@@ -3839,7 +4063,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-ultra-premium-collection:53389145014554",
@@ -3856,7 +4081,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:30th-celebration-ultra-premium-collection:53389145047322",
@@ -3873,7 +4099,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-pokemon-center-elite-trainer-box:0",
@@ -3890,7 +4117,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-ultra-premium-collection-day-espeon-ex:0",
@@ -3907,7 +4135,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-30th-celebration-ultra-premium-collection-night-umbreon-ex:0",
@@ -3924,7 +4153,8 @@
    "msrp": 179.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-booster-pack:0",
@@ -3941,7 +4171,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-booster-pack-me06:67463848165534",
@@ -3958,7 +4189,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-booster-pack:0",
@@ -3975,7 +4207,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-sleeved-booster-pack:0",
@@ -3992,7 +4225,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:delta-reign-booster-pack:0",
@@ -4009,7 +4243,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-booster-pack-me06-delta-reign-dlr:0",
@@ -4026,7 +4261,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-delta-reign-booster-pack:0",
@@ -4043,7 +4279,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "meeples:pokemon-mega-evolution-delta-reign-booster-pack-me06:0",
@@ -4060,7 +4297,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-sleeved-booster-pack-me06-delta-reign-dlr:0",
@@ -4077,7 +4315,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:delta-reign-booster-pack:0",
@@ -4094,7 +4333,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:delta-reign-sleeved-booster-pack:0",
@@ -4111,7 +4351,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-checklane-blister:0",
@@ -4128,7 +4369,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-delta-reign-single-pack-blister-spitzee:0",
@@ -4145,7 +4387,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:delta-reign-checklane-blister:0",
@@ -4162,7 +4405,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-single-pack-blister-spritzee-me06-delta-reign-dlr:0",
@@ -4179,7 +4423,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-3-pack-blister-seel:0",
@@ -4196,7 +4441,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:delta-reign-3-pack-blister:0",
@@ -4213,7 +4459,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:preorder-mega-evolution-delta-reign-3-pack-blister-seel:0",
@@ -4230,7 +4477,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-3-pack-blister-seel-dlr:0",
@@ -4247,7 +4495,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-3-pack-blister:0",
@@ -4264,7 +4513,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-build-battle-box:0",
@@ -4281,7 +4531,8 @@
    "msrp": 21.99,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-3-pack-blister-seel-promo-sealed:0",
@@ -4298,7 +4549,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-build-and-battle:0",
@@ -4315,7 +4567,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:delta-reign-3-pack-blister-seel-me06-delta-reign-dlr:0",
@@ -4332,7 +4585,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-build-battle-box:0",
@@ -4349,7 +4603,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-booster-bundle:0",
@@ -4366,7 +4621,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:delta-reign-build-battle-box-me06-delta-reign:0",
@@ -4383,7 +4639,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-booster-bundle:0",
@@ -4400,7 +4657,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-mega-evolution-6-delta-reign-booster-bundle:0",
@@ -4417,7 +4675,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:preorder-mega-evolution-delta-reign-booster-bundle:0",
@@ -4434,7 +4693,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-booster-bundle-factory-sealed-6-packs:0",
@@ -4451,7 +4711,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-delta-reign-booster-bundle:0",
@@ -4468,7 +4729,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:delta-reign-booster-bundle-me06-delta-reign-dlr:0",
@@ -4485,7 +4747,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-booster-bundle-dlr:0",
@@ -4502,7 +4765,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-build-battle-box-me06-delta-reign-dlr:0",
@@ -4519,7 +4783,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-delta-reign-bundle:0",
@@ -4536,7 +4801,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-sleeved-booster-pack-dlr:0",
@@ -4553,7 +4819,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-booster-pack-art-set-of-4-sealed:0",
@@ -4570,7 +4837,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-sleeved-booster-art-set-4-packs:0",
@@ -4587,7 +4855,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "rlsports:pokemon-mega-evolution-6-delta-reign-elite-trainer-box:0",
@@ -4604,7 +4873,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-mega-evolution-delta-reign-me06-build-battle-box-trading-card-game-sealed-kit:0",
@@ -4621,7 +4891,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-delta-reign-elite-trainer-box:0",
@@ -4638,7 +4909,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-elite-trainer-box:0",
@@ -4655,7 +4927,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-elite-trainer-box:0",
@@ -4672,7 +4945,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-elite-trainer-box-booster-pack:0",
@@ -4689,7 +4963,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-delta-reign-elite-trainer-box:0",
@@ -4706,7 +4981,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:delta-reign-elite-trainer-box:0",
@@ -4723,7 +4999,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-delta-reign-elite-trainer-box:0",
@@ -4740,7 +5017,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-elite-trainer-box-dlr:0",
@@ -4757,7 +5035,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-pokemon-center-elite-trainer-box:0",
@@ -4774,7 +5053,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-pokemon-center-elite-trainer-box-exclusive-damaged:0",
@@ -4791,7 +5071,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-pokemon-center-elite-trainer-box:0",
@@ -4808,7 +5089,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-pokemon-center-elite-trainer-box:0",
@@ -4825,7 +5107,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-f6d101a294fd263d04750fe0:0",
@@ -4842,7 +5125,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-delta-reign-booster-box:0",
@@ -4859,7 +5143,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-booster-box:0",
@@ -4876,7 +5161,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-booster-box:0",
@@ -4893,7 +5179,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cardpop:pokemon-mega-evolution-delta-reign-booster-box:0",
@@ -4910,7 +5197,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "wyntercreek:delta-reign-booster-box-me06-delta-reign-dlr:0",
@@ -4927,7 +5215,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cashcards:pokemon-mega-evolution-delta-reign-booster-box-dlr:0",
@@ -4944,7 +5233,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-delta-reign-booster-box:0",
@@ -4961,7 +5251,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-elite-trainer-box-case-10-etbs:0",
@@ -4978,7 +5269,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-me06-mega-evolution-delta-reign-booster-box-case-sealed-6-boxes:0",
@@ -4995,7 +5287,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-booster-pack:0",
@@ -5012,7 +5305,8 @@
    "msrp": 4.99,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-sleeved-booster-pack:0",
@@ -5029,7 +5323,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:delta-reign-booster-pack-me06-delta-reign:0",
@@ -5046,7 +5341,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-770d74056408798cf06e3af7:0",
@@ -5063,7 +5359,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-delta-reign-sleeved-booster-pack:0",
@@ -5080,7 +5377,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-sleeved-booster-pack-1:0",
@@ -5097,7 +5395,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "meeples:pokemon-mega-evolution-delta-reign-sleeved-booster-me06:0",
@@ -5114,7 +5413,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-single-pack-blister:0",
@@ -5131,7 +5431,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-premium-checklane-blister-ampharos-line:0",
@@ -5148,7 +5449,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-c8dd0c5f2ae26494dd3a446e:0",
@@ -5165,7 +5467,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-sleeved-booster-pack-me06:67463865696414",
@@ -5182,7 +5485,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-premium-checklane-blister:67897838403904",
@@ -5199,7 +5503,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "ondeck:delta-reign-3-pack-blister-seel-me06-delta-reign:0",
@@ -5216,7 +5521,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-3-pack-blister:0",
@@ -5233,7 +5539,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-3-pack-blister-seel:0",
@@ -5250,7 +5557,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-premium-checklane-blister:67897838371136",
@@ -5267,7 +5575,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-c37f1c602f3b37e20ed22690:0",
@@ -5284,7 +5593,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-3-pack-blister-me06:0",
@@ -5301,7 +5611,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-build-battle-box:0",
@@ -5318,7 +5629,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-booster-pack-me06:67463848198302",
@@ -5335,7 +5647,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-booster-bundle-me06:0",
@@ -5352,7 +5665,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-booster-bundle:0",
@@ -5369,7 +5683,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-booster-bundle:0",
@@ -5386,7 +5701,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-ebbe8b6e88a309bd0b9bb5cd:0",
@@ -5403,7 +5719,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-delta-reign-booster-bundle:0",
@@ -5420,7 +5737,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-build-and-battle-box-me06:0",
@@ -5437,7 +5755,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-sleeved-booster-pack-me06:67818286809246",
@@ -5454,7 +5773,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-63b8db179899b3e9014ddd0c:0",
@@ -5471,7 +5791,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-delta-reign-elite-trainer-box:0",
@@ -5488,7 +5809,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-booster-pack-me06:67463848231070",
@@ -5505,7 +5827,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-elite-trainer-box:0",
@@ -5522,7 +5845,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-elite-trainer-box-me06:0",
@@ -5539,7 +5863,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:delta-reign-elite-trainer-box:0",
@@ -5556,7 +5881,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-sleeved-booster-pack-me06:67818286842014",
@@ -5573,7 +5899,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-single-pack-blister-spritzee-set-of-5:0",
@@ -5590,7 +5917,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "bigpack:big-pack-3b524f131fb28a898a101a49:0",
@@ -5607,7 +5935,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "commonlands:delta-reign-pokemon-center-elite-trainer-box-exclusive:0",
@@ -5624,7 +5953,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "763collectibles:pokemon-delta-reign-sleeved-booster-pack-random-artwork-set-of-10:0",
@@ -5641,7 +5971,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:delta-reign-elite-trainer-box-pokemon-center:0",
@@ -5658,7 +5989,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cnagames:pokemon-delta-reign-pokemon-center-elite-trainer-box:0",
@@ -5675,7 +6007,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "cromatcg:pokemon-me06-delta-reign-booster-box:0",
@@ -5692,7 +6025,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "zulus:pokemon-tcg-delta-reign-booster-display:0",
@@ -5709,7 +6043,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-pokemon-center-elite-trainer-box-me06:0",
@@ -5726,7 +6061,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-delta-reign-booster-box-me06:0",
@@ -5743,7 +6079,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "murphs:pokemon-delta-reign-booster-box:0",
@@ -5760,7 +6097,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "quicktcg:delta-reign-elite-trainer-box-msrp-stock:0",
@@ -5777,7 +6115,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-flowing-fists-sleeved-booster-pack-styles-may-vary:0",
@@ -5794,7 +6133,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-flowing-fists-single-pack-blister-tynamo:0",
@@ -5811,7 +6151,8 @@
    "msrp": null,
    "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-flowing-fists-3-pack-blister-wimpod:0",
@@ -5828,7 +6169,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-flowing-fists-booster-bundle:0",
@@ -5845,7 +6187,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-flowing-fists-elite-trainer-box:0",
@@ -5862,7 +6205,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-mega-evolution-7-flowing-fists-elite-trainer-box-9-booster-packs-full-art-riolu-promo-card-sleeves-energy-cards-and-gameplay-accessories-preorder-release-date-february-6-2027:0",
@@ -5879,7 +6223,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "stompinggrounds:mega-evolution-flowing-fists-booster-box:0",
@@ -5896,7 +6241,8 @@
    "msrp": 161.64,
    "tier": "near_msrp",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-mega-evolution-7-flowing-fists-booster-display-box-me07-trading-card-game-expansion-featuring-mega-lucario-z-ex-mega-absol-z-ex-and-mega-garchomp-z-ex-preorder-release-date-february-6-2027:0",
@@ -5913,7 +6259,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-booster-pack-me07:68144305111198",
@@ -5930,7 +6277,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-sleeved-booster-pack-me07:68144308322462",
@@ -5947,7 +6295,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-3-pack-blister-me07:0",
@@ -5964,7 +6313,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-mega-evolution-flowing-fists-3-pack-blister-3-booster-packs-and-1-foil-promo-card-mega-lucario-z-ex-trading-card-collection-preorder-release-date-february-6-2027:0",
@@ -5981,7 +6331,8 @@
    "msrp": 13.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-booster-pack-me07:68144305143966",
@@ -5998,7 +6349,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-booster-bundle-me07:0",
@@ -6015,7 +6367,8 @@
    "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-build-and-battle-box-me07:0",
@@ -6032,7 +6385,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-sleeved-booster-pack-me07:68144308355230",
@@ -6049,7 +6403,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "collectionrealm:pokemon-tcg-mega-evolution-flowing-fists-build-battle-box-me07-40-card-ready-to-play-deck-4-booster-packs-foil-promo-card-and-pokemon-tcg-live-code-card-preorder-release-date-february-20-2027:0",
@@ -6066,7 +6421,8 @@
    "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-booster-pack-me07:68144305176734",
@@ -6083,7 +6439,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-elite-trainer-box-me07:0",
@@ -6100,7 +6457,8 @@
    "msrp": 49.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-sleeved-booster-pack-me07:68144308387998",
@@ -6117,7 +6475,8 @@
    "msrp": 4.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-pokemon-center-elite-trainer-box-me07:0",
@@ -6134,7 +6493,8 @@
    "msrp": 59.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   },
   {
    "id": "boosterpack:pokemon-tcg-flowing-fists-booster-box-me07:0",
@@ -6151,7 +6511,8 @@
    "msrp": 161.64,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z"
+   "last_change": "2026-12-05T02:52:14Z",
+   "stale": true
   }
  ],
  "raffles": [
@@ -6185,14 +6546,14 @@
    "name": "Pokémon Center: 30th Celebration UPC (Night / Umbreon)",
    "url": "https://www.pokemoncenter.com/product/10-10448-122",
    "state": "blocked",
-   "detail": "bot protection blocked the automated check — open the link to check"
+   "detail": "site refused the automated check (HTTP 403) — open the link to check"
   },
   {
    "id": "pc-upc-day",
    "name": "Pokémon Center: 30th Celebration UPC (Day / Espeon)",
    "url": "https://www.pokemoncenter.com/product/10-10448-121",
    "state": "blocked",
-   "detail": "bot protection blocked the automated check — open the link to check"
+   "detail": "site refused the automated check (HTTP 403) — open the link to check"
   }
  ],
  "sources": [
@@ -6200,32 +6561,32 @@
    "id": "shop:cromatcg",
    "name": "CromaTCG",
    "url": "https://cromatcg.com",
-   "ok": true,
-   "detail": "40 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 30 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:stompinggrounds",
    "name": "Stomping Grounds TCG",
    "url": "https://stompinggroundstcg.com",
-   "ok": true,
-   "detail": "23 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 20 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:commonlands",
    "name": "Common Lands",
    "url": "https://common-lands.com",
-   "ok": true,
-   "detail": "29 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 26 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:cardpop",
    "name": "CardPop USA",
    "url": "https://cardpopusa.com",
-   "ok": true,
-   "detail": "9 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 15 request errors",
    "kind": "shop"
   },
   {
@@ -6233,135 +6594,135 @@
    "name": "PKMN Colosseum",
    "url": "https://pkmncolosseum.com",
    "ok": true,
-   "detail": "0 matching listings",
+   "detail": "0 matching listings, 5 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:763collectibles",
    "name": "763 Collectibles",
    "url": "https://763collectibles.com",
-   "ok": true,
-   "detail": "20 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 23 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:murphs",
    "name": "Murph's Trading Cards",
    "url": "https://murphstradingcards.com",
-   "ok": true,
-   "detail": "17 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:ondeck",
    "name": "On Deck TCG",
    "url": "https://ondecktcg.com",
-   "ok": true,
-   "detail": "16 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:bigpack",
    "name": "Big Pack",
    "url": "https://shopbigpack.com",
-   "ok": true,
-   "detail": "22 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:ducksdugout",
    "name": "Duck's Dugout",
    "url": "https://ducksdugout.com",
-   "ok": true,
-   "detail": "0 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:rlsports",
    "name": "RL Sports Cards",
    "url": "https://rlsportscards.com",
-   "ok": true,
-   "detail": "7 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:boosterpack",
    "name": "Booster Pack Cards",
    "url": "https://boosterpackcards.com",
-   "ok": true,
-   "detail": "53 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:meeples",
    "name": "Meeples and Beyond",
    "url": "https://meeplesandbeyond.com",
-   "ok": true,
-   "detail": "3 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:gchobby",
    "name": "GC Hobby",
    "url": "https://gchobby.com",
-   "ok": true,
-   "detail": "2 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:wyntercreek",
    "name": "Wynter Creek Cards",
    "url": "https://wyntercreekcards.com",
-   "ok": true,
-   "detail": "19 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:quicktcg",
    "name": "Quick TCG",
    "url": "https://quicktcg.com",
-   "ok": true,
-   "detail": "12 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:cbhobby",
    "name": "CB Hobby",
    "url": "https://cbhobby.com",
-   "ok": true,
-   "detail": "2 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:cashcards",
    "name": "Cash Cards Unlimited",
    "url": "https://cashcardsunlimited.com",
-   "ok": true,
-   "detail": "28 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:zulus",
    "name": "Zulu's Games",
    "url": "https://zulusgames.com",
-   "ok": true,
-   "detail": "13 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:cnagames",
    "name": "CNA Games",
    "url": "https://cnagames.com",
-   "ok": true,
-   "detail": "23 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
    "id": "shop:collectionrealm",
    "name": "The Collection Realm",
    "url": "https://thecollectionrealm.com",
-   "ok": true,
-   "detail": "23 matching listings",
+   "ok": false,
+   "detail": "0 matching listings, 14 request errors",
    "kind": "shop"
   },
   {
@@ -6391,7 +6752,7 @@
    "name": "Pokémon Center: 30th Celebration UPC (Night / Umbreon)",
    "url": "https://www.pokemoncenter.com/product/10-10448-122",
    "ok": false,
-   "detail": "bot protection blocked the automated check — open the link to check",
+   "detail": "site refused the automated check (HTTP 403) — open the link to check",
    "kind": "drawing"
   },
   {
@@ -6399,7 +6760,7 @@
    "name": "Pokémon Center: 30th Celebration UPC (Day / Espeon)",
    "url": "https://www.pokemoncenter.com/product/10-10448-121",
    "ok": false,
-   "detail": "bot protection blocked the automated check — open the link to check",
+   "detail": "site refused the automated check (HTTP 403) — open the link to check",
    "kind": "drawing"
   }
  ],
@@ -6413,6 +6774,6 @@
    "url": ""
   }
  ],
- "fingerprint": "8ebfffdfdbe1e76c6fe0a987b27d1afbc2e344f1e132f4e2514b4d4a4d036837",
- "last_data_change": "2026-12-05T02:52:14Z"
+ "fingerprint": "058ee70f8e03a8ff737e2dfab3369275131f0815625cdd266a31646bc29842d6",
+ "last_data_change": "2026-12-05T02:54:05Z"
 }

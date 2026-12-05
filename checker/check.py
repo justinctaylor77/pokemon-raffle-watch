@@ -147,6 +147,7 @@ def items_from_product(shop, p, cfg):
 def check_shop(shop, cfg):
     handles = set(h["handle"] for h in cfg.get("pinned_shopify_handles", []) if h["shop"] == shop["id"])
     errors = 0
+    first_err = []
     for line in cfg["lines"]:
         for q in line["queries"]:
             u = f"https://{shop['domain']}/search/suggest.json?" + urllib.parse.urlencode(
@@ -156,8 +157,9 @@ def check_shop(shop, cfg):
                 for p in d["resources"]["results"]["products"]:
                     if classify_line(p.get("title", ""), cfg):
                         handles.add(p["handle"])
-            except Exception:
+            except Exception as e:
                 errors += 1
+                first_err.append(str(e)[:70])
     items = []
     for h in sorted(handles):
         try:
@@ -165,11 +167,13 @@ def check_shop(shop, cfg):
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 errors += 1
-        except Exception:
+                first_err.append(str(e)[:70])
+        except Exception as e:
             errors += 1
+            first_err.append(str(e)[:70])
     total_q = sum(len(l["queries"]) for l in cfg["lines"])
     ok = errors < total_q  # at least some searches worked
-    return items, ok, f"{len(items)} matching listings" + (f", {errors} request errors" if errors else "")
+    return items, ok, f"{len(items)} matching listings" + (f", {errors} request errors (e.g. {first_err[0]})" if errors else "")
 
 
 # ---------------------------------------------------------------- raffles

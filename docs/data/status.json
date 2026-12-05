@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "last_checked": "2026-12-05T02:54:05Z",
+ "last_checked": "2026-12-05T02:54:56Z",
  "lines": [
   {
    "id": "30th",
@@ -4193,42 +4193,6 @@
    "stale": true
   },
   {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-booster-pack:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Booster Pack",
-   "type": "Booster Pack",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-booster-pack",
-   "price": 6.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 4.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-sleeved-booster-pack:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Sleeved Booster Pack",
-   "type": "Sleeved Booster Pack",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-sleeved-booster-pack",
-   "price": 6.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 4.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
    "id": "quicktcg:delta-reign-booster-pack:0",
    "line": "delta-reign",
    "shop": "quicktcg",
@@ -4350,24 +4314,6 @@
    "preorder": false,
    "msrp": 4.99,
    "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-checklane-blister:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Checklane Blister",
-   "type": "Single Pack Blister",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-checklane-blister",
-   "price": 8.99,
-   "available": true,
-   "preorder": false,
-   "msrp": null,
-   "tier": "unknown",
    "first_seen": "2026-12-05T02:52:14Z",
    "last_change": "2026-12-05T02:52:14Z",
    "stale": true
@@ -4499,24 +4445,6 @@
    "stale": true
   },
   {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-3-pack-blister:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - 3 Pack Blister",
-   "type": "3-Pack Blister",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-3-pack-blister",
-   "price": 24.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 13.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
    "id": "763collectibles:pokemon-delta-reign-build-battle-box:0",
    "line": "delta-reign",
    "shop": "763collectibles",
@@ -4547,24 +4475,6 @@
    "available": true,
    "preorder": false,
    "msrp": 13.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-build-and-battle:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Build and Battle",
-   "type": "Build & Battle",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-build-and-battle",
-   "price": 29.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 21.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
    "last_change": "2026-12-05T02:52:14Z",
@@ -4637,24 +4547,6 @@
    "available": true,
    "preorder": false,
    "msrp": 21.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-booster-bundle:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Booster Bundle",
-   "type": "Booster Bundle",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-booster-bundle",
-   "price": 39.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 26.99,
    "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
    "last_change": "2026-12-05T02:52:14Z",
@@ -4949,24 +4841,6 @@
    "stale": true
   },
   {
-   "id": "cardpop:pokemon-mega-evolution-elite-trainer-box-booster-pack:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Elite Trainer Box",
-   "type": "Elite Trainer Box",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-elite-trainer-box-booster-pack",
-   "price": 79.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 49.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
    "id": "cnagames:pokemon-delta-reign-elite-trainer-box:0",
    "line": "delta-reign",
    "shop": "cnagames",
@@ -5093,24 +4967,6 @@
    "stale": true
   },
   {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-pokemon-center-elite-trainer-box:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Pokemon Center - Elite Trainer Box",
-   "type": "Pokémon Center ETB",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-pokemon-center-elite-trainer-box",
-   "price": 159.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 59.99,
-   "tier": "markup",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
    "id": "bigpack:big-pack-f6d101a294fd263d04750fe0:0",
    "line": "delta-reign",
    "shop": "bigpack",
@@ -5178,24 +5034,6 @@
    "preorder": false,
    "msrp": 161.64,
    "tier": "near_msrp",
-   "first_seen": "2026-12-05T02:52:14Z",
-   "last_change": "2026-12-05T02:52:14Z",
-   "stale": true
-  },
-  {
-   "id": "cardpop:pokemon-mega-evolution-delta-reign-booster-box:0",
-   "line": "delta-reign",
-   "shop": "cardpop",
-   "shop_name": "CardPop USA",
-   "region": "Online shop",
-   "title": "Pokemon - Mega Evolution - Delta Reign - Booster Box",
-   "type": "Booster Box",
-   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-booster-box",
-   "price": 199.99,
-   "available": true,
-   "preorder": false,
-   "msrp": 161.64,
-   "tier": "markup",
    "first_seen": "2026-12-05T02:52:14Z",
    "last_change": "2026-12-05T02:52:14Z",
    "stale": true
@@ -6562,7 +6400,7 @@
    "name": "CromaTCG",
    "url": "https://cromatcg.com",
    "ok": false,
-   "detail": "0 matching listings, 30 request errors",
+   "detail": "4 matching listings, 20 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6570,7 +6408,7 @@
    "name": "Stomping Grounds TCG",
    "url": "https://stompinggroundstcg.com",
    "ok": false,
-   "detail": "0 matching listings, 20 request errors",
+   "detail": "0 matching listings, 23 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6578,15 +6416,15 @@
    "name": "Common Lands",
    "url": "https://common-lands.com",
    "ok": false,
-   "detail": "0 matching listings, 26 request errors",
+   "detail": "0 matching listings, 30 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
    "id": "shop:cardpop",
    "name": "CardPop USA",
    "url": "https://cardpopusa.com",
-   "ok": false,
-   "detail": "0 matching listings, 15 request errors",
+   "ok": true,
+   "detail": "0 matching listings, 9 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6594,7 +6432,7 @@
    "name": "PKMN Colosseum",
    "url": "https://pkmncolosseum.com",
    "ok": true,
-   "detail": "0 matching listings, 5 request errors",
+   "detail": "0 matching listings",
    "kind": "shop"
   },
   {
@@ -6602,7 +6440,7 @@
    "name": "763 Collectibles",
    "url": "https://763collectibles.com",
    "ok": false,
-   "detail": "0 matching listings, 23 request errors",
+   "detail": "4 matching listings, 16 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6610,7 +6448,7 @@
    "name": "Murph's Trading Cards",
    "url": "https://murphstradingcards.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 20 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6618,7 +6456,7 @@
    "name": "On Deck TCG",
    "url": "https://ondecktcg.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6626,7 +6464,7 @@
    "name": "Big Pack",
    "url": "https://shopbigpack.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6634,7 +6472,7 @@
    "name": "Duck's Dugout",
    "url": "https://ducksdugout.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6642,7 +6480,7 @@
    "name": "RL Sports Cards",
    "url": "https://rlsportscards.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6650,7 +6488,7 @@
    "name": "Booster Pack Cards",
    "url": "https://boosterpackcards.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6658,7 +6496,7 @@
    "name": "Meeples and Beyond",
    "url": "https://meeplesandbeyond.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6666,7 +6504,7 @@
    "name": "GC Hobby",
    "url": "https://gchobby.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6674,7 +6512,7 @@
    "name": "Wynter Creek Cards",
    "url": "https://wyntercreekcards.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6682,7 +6520,7 @@
    "name": "Quick TCG",
    "url": "https://quicktcg.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6690,7 +6528,7 @@
    "name": "CB Hobby",
    "url": "https://cbhobby.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6698,7 +6536,7 @@
    "name": "Cash Cards Unlimited",
    "url": "https://cashcardsunlimited.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6706,7 +6544,7 @@
    "name": "Zulu's Games",
    "url": "https://zulusgames.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6714,7 +6552,7 @@
    "name": "CNA Games",
    "url": "https://cnagames.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6722,7 +6560,7 @@
    "name": "The Collection Realm",
    "url": "https://thecollectionrealm.com",
    "ok": false,
-   "detail": "0 matching listings, 14 request errors",
+   "detail": "0 matching listings, 14 request errors (e.g. HTTP Error 429: Too Many Requests)",
    "kind": "shop"
   },
   {
@@ -6766,6 +6604,87 @@
  ],
  "history": [
   {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-booster-pack",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Booster Pack",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-sleeved-booster-pack",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Sleeved Booster Pack",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-checklane-blister",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Checklane Blister",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-3-pack-blister",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - 3 Pack Blister",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-build-and-battle",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Build and Battle",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-booster-bundle",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Booster Bundle",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-elite-trainer-box-booster-pack",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Elite Trainer Box",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-pokemon-center-elite-trainer-box",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Pokemon Center - Elite Trainer Box",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
+   "kind": "removed",
+   "alert": false,
+   "line": "delta-reign",
+   "url": "https://cardpopusa.com/products/pokemon-mega-evolution-delta-reign-booster-box",
+   "title": "Listing gone: Pokemon - Mega Evolution - Delta Reign - Booster Box",
+   "text": "CardPop USA",
+   "ts": "2026-12-05T02:54:56Z"
+  },
+  {
    "ts": "2026-12-05T02:52:14Z",
    "kind": "seed",
    "line": "",
@@ -6774,6 +6693,6 @@
    "url": ""
   }
  ],
- "fingerprint": "058ee70f8e03a8ff737e2dfab3369275131f0815625cdd266a31646bc29842d6",
- "last_data_change": "2026-12-05T02:54:05Z"
+ "fingerprint": "905c2b07b5b80b80422ae614d88f18bc72b35004cd606e68fc388807ffdc5e3e",
+ "last_data_change": "2026-12-05T02:54:56Z"
 }

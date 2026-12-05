@@ -372,12 +372,12 @@ def diff(prev, cur, cfg):
         tag = "near MSRP" if i["tier"] == "near_msrp" else ("above MSRP" if i["tier"] == "markup" else "MSRP n/a")
         if p is None:
             if i["available"]:
-                ev.append({"kind": "new_listing", "alert": True, "line": i["line"], "url": i["url"],
+                ev.append({"kind": "new_listing", "alert": i["tier"] != "markup", "line": i["line"], "url": i["url"],
                            "title": f"New: {i['title']}",
                            "text": f"{i['shop_name']} {money(i['price'])} ({tag}){' preorder' if i['preorder'] else ''} — in stock"})
             continue
         if i["available"] and not p["available"]:
-            ev.append({"kind": "back_in_stock", "alert": True, "line": i["line"], "url": i["url"],
+            ev.append({"kind": "back_in_stock", "alert": i["tier"] != "markup", "line": i["line"], "url": i["url"],
                        "title": f"In stock: {i['title']}", "text": f"{i['shop_name']} {money(i['price'])} ({tag})"})
         elif not i["available"] and p["available"]:
             ev.append({"kind": "sold_out", "alert": False, "line": i["line"], "url": i["url"],

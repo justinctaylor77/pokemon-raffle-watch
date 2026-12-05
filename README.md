@@ -27,7 +27,7 @@ It checks once an hour on GitHub's servers. It updates a dashboard on GitHub Pag
    - a raffle form opening or closing
    - a drawing or product page that starts showing one of the three sets
 
-   Every alert includes the direct link. Sold-out changes and price increases are logged on the dashboard without a push.
+   Every alert includes the direct link. To keep alerts quiet, restocks and new listings priced well above MSRP, sold-out changes, and price increases are logged on the dashboard without a push.
 
 ## Get the phone alerts
 

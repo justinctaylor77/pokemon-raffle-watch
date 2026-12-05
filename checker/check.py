@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Pokémon Raffle Watch checker.
+"""Pokémon Raffle Watch checker (v2: all in-print sets, all languages).
 
-Reads public pages only (no sign-in, no buying, no raffle entry), writes
-docs/data/status.json, and sends ntfy.sh push alerts when something changes.
-Standard library only, so it runs on a stock GitHub Actions runner.
+Reads public pages only (no sign-in, no buying, no raffle entry). Writes
+docs/data/status.json + docs/data/items.json and sends ntfy.sh push alerts,
+but only for the sets listed in config "alert_sets" (plus raffle/drawing changes).
+Standard library only.
 """
 import concurrent.futures as cf
 import datetime as dt
@@ -14,6 +15,8 @@ import json
 import os
 import re
 import sys
+import threading
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -21,16 +24,14 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_PATH = os.path.join(ROOT, "config", "products.json")
-STATUS_PATH = os.path.join(ROOT, "docs", "data", "status.json")
+DATA_DIR = os.path.join(ROOT, "docs", "data")
+STATUS_PATH = os.path.join(DATA_DIR, "status.json")
+ITEMS_PATH = os.path.join(DATA_DIR, "items.json")
 HISTORY_LIMIT = 300
-TIMEOUT = 25
-
-BROWSER_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Accept-Encoding": "gzip",
-}
+TIMEOUT = 30
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+BROWSER_HEADERS = {"User-Agent": UA, "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                   "Accept-Language": "en-US,en;q=0.9", "Accept-Encoding": "gzip"}
 
 
 def now_iso():
@@ -40,7 +41,7 @@ def now_iso():
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "")
     s = "".join(c for c in s if not unicodedata.combining(c))
-    s = s.replace("\u2013", "-").replace("\u2014", "-")
+    s = s.replace("\u2013", "-").replace("\u2014", "-").replace("\u2019", "'")
     return " " + re.sub(r"\s+", " ", s.lower()) + " "
 
 
@@ -59,17 +60,18 @@ def fetch(url, headers=None, want_final=False):
         return (text, r.geturl(), r.status) if want_final else text
 
 
-import threading
-import time
-
 _pace_lock = threading.Lock()
 _last_req = [0.0]
-PACE_SECONDS = float(os.environ.get("SHOP_PACE_SECONDS", "1.0"))
+PACE_SECONDS = float(os.environ.get("SHOP_PACE_SECONDS", "0.5"))
+
+
+class RateLimited(Exception):
+    pass
 
 
 def fetch_json(url, paced=False):
     """GET JSON. paced=True spaces requests out and backs off on HTTP 429 (Shopify rate limits)."""
-    hdrs = {"User-Agent": BROWSER_HEADERS["User-Agent"], "Accept": "application/json"}
+    hdrs = {"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"}
     delays = [4, 12]
     for attempt in range(len(delays) + 1):
         if paced:
@@ -81,155 +83,205 @@ def fetch_json(url, paced=False):
         try:
             return json.loads(fetch(url, hdrs))
         except urllib.error.HTTPError as e:
-            if e.code in (429, 430, 503) and attempt < len(delays):
-                ra = e.headers.get("Retry-After") if e.headers else None
-                try:
-                    pause = min(60, max(delays[attempt], float(ra))) if ra else delays[attempt]
-                except ValueError:
-                    pause = delays[attempt]
-                time.sleep(pause)
-                continue
+            if e.code in (429, 430, 503):
+                if attempt < len(delays):
+                    time.sleep(delays[attempt])
+                    continue
+                raise RateLimited(f"HTTP {e.code} after retries")
             raise
 
 
-# ---------------------------------------------------------------- products
+def alert_set_objs(cfg):
+    by = {s["id"]: s for s in cfg["sets"]}
+    return [by[a["set"]] for a in cfg.get("alert_sets", []) if a["set"] in by]
 
-SINGLE_RE = re.compile(r"(\b\d{1,3}\s*/\s*\d{1,3}\b|#\s?\d{1,3}\b|\b(near mint|lightly played|moderately played|heavily played|damaged|holofoil|reverse holo|illustration rare|full art|secret rare|ultra rare|double rare|supporter|promo card only)\b)")
+
+# ---------------------------------------------------------------- classification
+
+SINGLE_RE = re.compile(r"(\b\d{1,3}\s*/\s*\d{1,3}\b|#\s?\d{1,3}\b|\b(near mint|lightly played|moderately played|heavily played|damaged|holofoil|reverse holo|illustration rare|full art|secret rare|ultra rare|double rare|supporter)\b)")
+
+# (type, display group, all-of terms, any-of terms)
+TYPES = [
+    ("Pokémon Center ETB", "Elite Trainer Boxes", ["pokemon center", "elite trainer"], None),
+    ("Elite Trainer Box", "Elite Trainer Boxes", None, ["elite trainer", "etb", "premium trainer box"]),
+    ("Ultra-Premium Collection", "Premium & Special Collections", None, ["ultra premium", "ultra-premium", "upc"]),
+    ("Booster Box Case", "Booster Boxes", None, ["booster box case", "display case", "case of 6"]),
+    ("Booster Box", "Booster Boxes", None, ["booster box", "booster display", "display box", "booster boxes", "jumbo booster", "slim booster box", "deluxe booster box"]),
+    ("Booster Bundle", "Booster Bundles", ["booster bundle"], None),
+    ("Build & Battle", "Decks & Kits", None, ["build & battle", "build and battle", "build battle"]),
+    ("Deck", "Decks & Kits", None, ["battle deck", "starter deck", "deck set", "starter set", "start deck", "league battle deck", "deck build box"]),
+    ("Blister", "Packs & Blisters", None, ["blister", "checklane"]),
+    ("Booster Pack", "Packs & Blisters", None, ["sleeved booster", "booster pack", "booster packs", "slim booster pack", "pack art set"]),
+    ("Mini Tin", "Tins", ["mini tin"], None),
+    ("Tin", "Tins", None, ["tin", "tins"]),
+    ("Binder Collection", "Collections & Boxes", ["binder"], None),
+    ("Premium Collection", "Premium & Special Collections", None, ["premium collection", "special collection", "premium box", "super premium", "premium figure"]),
+    ("Collection / Box", "Collections & Boxes", None, ["collection", "ex box", "gift box", "v box", "box set", "illustration collection", "knock out", "knockout"]),
+    ("Booster Pack", "Packs & Blisters", None, ["pack", "booster"]),
+]
+GROUP_ORDER = ["Elite Trainer Boxes", "Booster Boxes", "Booster Bundles", "Packs & Blisters", "Tins",
+               "Collections & Boxes", "Premium & Special Collections", "Decks & Kits"]
 
 
-def classify_line(title, cfg):
+def product_type(t):
+    for name, group, all_of, any_of in TYPES:
+        if all_of and not all(has_term(t, x) for x in all_of):
+            continue
+        if any_of and not any(has_term(t, x) for x in any_of):
+            continue
+        return name, group
+    return None, None
+
+
+def detect_lang(t):
+    if any(has_term(t, k) for k in ["chinese", "s-chinese", "t-chinese", "simplified", "traditional", "cn", "151c", "s chinese", "t chinese"]) \
+            or re.search(r"\b(csv\d|cbb\d|cs\d[a-z]?|dsvs)\b", t):
+        variant = "Traditional" if any(has_term(t, k) for k in ["traditional", "t-chinese", "t chinese"]) else "Simplified"
+        return "zh", variant
+    if any(has_term(t, k) for k in ["korean", "kr", "korea"]):
+        return "ko", None
+    if any(has_term(t, k) for k in ["japanese", "jp", "japan", "jpn"]):
+        return "ja", None
+    return "en", None
+
+
+def match_set(t, lang, cfg):
+    for s in cfg["sets"]:
+        langs = s.get("languages")
+        if langs and lang not in langs:
+            continue
+        if any(has_term(t, a) for a in s["aliases"]):
+            return s["id"]
+    return None
+
+
+def msrp_for(ptype, set_id, cfg):
+    for row in cfg["msrp_reference"]:
+        if row["type"] == ptype:
+            return row.get("line_overrides", {}).get(set_id, row.get("msrp"))
+    return None
+
+
+def img_url(u):
+    if not u:
+        return None
+    if "cdn.shopify.com" in u:
+        return u + ("&" if "?" in u else "?") + "width=240"
+    return u
+
+
+def classify(product, shop, cfg):
+    title = product.get("title", "")
     t = norm(title)
-    # resale of big-box-store exclusives: out of scope for this watcher
-    m = re.search(r"([a-z']+) exclusive", t)
-    if m and m.group(1) not in ("center", "pokemon", "(exclusive)"):
-        return None
-    if re.search(r"\s-\s\d{1,3}\s\(", t) or ("classic collection" in t and not any(k in t for k in (" pack", " box", "booster"))):
-        return None
-    if SINGLE_RE.search(t) and not any(k in t for k in ("elite trainer", "booster", "collection box", "blister")):
+    ctx = norm(" ".join([title, product.get("product_type") or "", product.get("vendor") or "",
+                         " ".join(product.get("tags") or []) if isinstance(product.get("tags"), list) else str(product.get("tags") or "")]))
+    if not has_term(ctx, "pokemon"):
         return None
     for w in cfg["exclude_words"]:
         if norm(w).strip() and norm(w).strip() in t:
             return None
-    for line in cfg["lines"]:
-        if all(has_term(t, m) for m in line["must_match_all"]):
-            return line["id"]
-    return None
-
-
-def product_type(title, line_id, cfg):
-    t = norm(title)
-    for row in cfg["msrp_reference"]:
-        ok = True
-        if "match" in row:
-            ok = all(has_term(t, m) for m in row["match"])
-        if ok and "match_any" in row:
-            ok = any(has_term(t, m) for m in row["match_any"])
-        if ok:
-            msrp = row.get("line_overrides", {}).get(line_id, row.get("msrp"))
-            return row["type"], msrp
-    return "Other", None
-
-
-def shopify_product(shop, handle):
-    d = fetch_json(f"https://{shop['domain']}/products/{urllib.parse.quote(handle)}.js", paced=True)
-    return d
+    m = re.search(r"([a-z']+) exclusive", t)
+    if m and m.group(1) not in ("center", "pokemon"):
+        return None  # resale of big-box-store exclusives: out of scope
+    if re.search(r"\s-\s\d{1,3}\s\(", t) or ("classic collection" in t and not any(k in t for k in (" pack", " box", "booster"))):
+        return None
+    if SINGLE_RE.search(t) and not any(k in t for k in ("elite trainer", "booster", "collection box", "blister")):
+        return None
+    lang, variant = detect_lang(t)
+    if lang == "en":  # no language word: use hints such as Japanese-only product names
+        for hl, words in cfg.get("lang_hints", {}).items():
+            if any(has_term(t, w) for w in words):
+                lang, variant = hl, ("Simplified" if hl == "zh" else None)
+                break
+    set_id = match_set(t, lang, cfg)
+    if not set_id:
+        # Japanese-only set names without a language word are Japanese products
+        for s in cfg["sets"]:
+            if s.get("languages") and "en" not in s["languages"] and any(has_term(t, a) for a in s["aliases"]):
+                lang, set_id = s.get("default_lang", "ja"), s["id"]
+                if lang == "zh":
+                    variant = "Simplified"
+                break
+    if not set_id:
+        return None
+    ptype, group = product_type(t)
+    if not ptype:
+        return None
+    return {"lang": lang, "zh_variant": variant, "set": set_id, "type": ptype, "group": group}
 
 
 def items_from_product(shop, p, cfg):
-    line = classify_line(p.get("title", ""), cfg)
-    if not line:
+    c = classify(p, shop, cfg)
+    if not c:
         return []
     url = f"https://{shop['domain']}/products/{p['handle']}"
     variants = p.get("variants") or []
     multi = len(variants) > 1
+    imgs = p.get("images") or []
+    image = img_url(imgs[0].get("src") if imgs and isinstance(imgs[0], dict) else (imgs[0] if imgs else p.get("image")))
+    msrp = msrp_for(c["type"], c["set"], cfg) if c["lang"] == "en" else None
     out = []
-    for v in variants or [{"id": 0, "price": p.get("price"), "available": p.get("available"), "title": ""}]:
+    for v in variants:
         vt = (v.get("title") or "").strip()
-        if SINGLE_RE.search(norm(vt)) or "(nm)" in vt.lower() or "nm(sealed)" in vt.lower():
-            continue  # graded/condition variants = singles
         if vt.lower() == "default title":
             vt = ""
-        full = p["title"] + (f" — {vt}" if multi and vt else "")
-        ptype, msrp = product_type(p["title"], line, cfg)
-        price = (v.get("price") or 0) / 100.0
+        if SINGLE_RE.search(norm(vt)) or "(nm)" in vt.lower() or "sealed)" in vt.lower():
+            continue
+        try:
+            price = float(v.get("price") or 0)
+        except ValueError:
+            continue
+        if isinstance(v.get("price"), int):  # .js endpoint gives cents
+            price = price / 100.0
+        if price <= 0:
+            continue
         tier = "unknown"
         if msrp:
             tier = "near_msrp" if price <= msrp * cfg.get("near_msrp_tolerance", 1.2) else "markup"
-        out.append({
+        it = {
             "id": f"{shop['id']}:{p['handle']}:{v.get('id') if multi else 0}",
-            "line": line,
-            "shop": shop["id"],
-            "shop_name": shop["name"],
-            "region": shop.get("region", "Online shop"),
-            "title": full,
-            "type": ptype,
+            "set": c["set"], "lang": c["lang"], "type": c["type"], "group": c["group"],
+            "shop": shop["id"], "shop_name": shop["name"], "region": shop.get("region", "Online shop"),
+            "title": p["title"] + (f" — {vt}" if multi and vt else ""),
             "url": url + (f"?variant={v['id']}" if multi and v.get("id") else ""),
-            "price": round(price, 2),
-            "available": bool(v.get("available")),
+            "img": image, "price": round(price, 2), "available": bool(v.get("available")),
             "preorder": "preorder" in norm(p["title"]) or "pre-order" in norm(p["title"]),
-            "msrp": msrp,
-            "tier": tier,
-        })
+            "msrp": msrp, "tier": tier,
+        }
+        if c["zh_variant"]:
+            it["zh"] = c["zh_variant"]
+        out.append(it)
     return out
 
 
-def from_suggest(p):
-    """Turn a predictive-search result into the same shape as /products/<handle>.js (single price)."""
-    price = int(round(float(p.get("price") or 0) * 100))
-    return {"title": p.get("title", ""), "handle": p["handle"], "price": price, "available": p.get("available"),
-            "variants": [{"id": 0, "price": price, "available": p.get("available"), "title": ""}]}
-
-
-def check_shop(shop, cfg):
-    pinned = set(h["handle"] for h in cfg.get("pinned_shopify_handles", []) if h["shop"] == shop["id"])
-    found = {}
-    errors, good = 0, 0
-    first_err = []
-    for line in cfg["lines"]:
-        for n, q in enumerate(line["queries"]):
-            u = f"https://{shop['domain']}/search/suggest.json?" + urllib.parse.urlencode(
-                {"q": q, "resources[type]": "product", "resources[limit]": 10})
+def scan_shop(shop, cfg, deadline):
+    """Read a shop's public catalog (/products.json pages). Returns (items, status, detail)."""
+    cols = cfg.get("shop_collections", {}).get(shop["id"])
+    bases = [f"https://{shop['domain']}/collections/{c}/products.json" for c in cols] if cols else [f"https://{shop['domain']}/products.json"]
+    items, pages, err = [], 0, None
+    for base in bases:
+        for pg in range(1, cfg.get("max_pages_per_shop", 32) + 1):
+            if time.time() > deadline:
+                err = "time budget reached"
+                break
             try:
-                d = fetch_json(u, paced=True)
-                good += 1
-                prods = d["resources"]["results"]["products"]
-                for p in prods:
-                    if classify_line(p.get("title", ""), cfg):
-                        found[p["handle"]] = p
-                if n == 0 and len(prods) < 10:
-                    break  # the broad search already returned everything; skip narrower ones
+                d = fetch_json(f"{base}?limit=250&page={pg}", paced=True)
+            except RateLimited as e:
+                err = f"rate-limited ({e})"
+                break
             except Exception as e:
-                errors += 1
-                first_err.append(str(e)[:70])
-                if "429" in str(e):
-                    break  # rate-limited even after backing off: stop hammering this shop
-        if first_err and "429" in first_err[-1]:
+                err = str(e)[:80]
+                break
+            prods = d.get("products") or []
+            pages += 1
+            for p in prods:
+                items += items_from_product(shop, p, cfg)
+            if not prods:
+                break
+        if err:
             break
-    items = []
-    limited = bool(first_err and "429" in first_err[-1])
-    for h in sorted(set(found) | pinned):
-        p = found.get(h)
-        need_variants = not limited and (h in pinned or p is None or p.get("price_min") != p.get("price_max"))
-        if limited and p is None:
-            continue
-        if not need_variants:
-            items += items_from_product(shop, from_suggest(p), cfg)
-            continue
-        try:
-            items += items_from_product(shop, shopify_product(shop, h), cfg)
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                errors += 1
-                first_err.append(str(e)[:70])
-                if p:
-                    items += items_from_product(shop, from_suggest(p), cfg)
-        except Exception as e:
-            errors += 1
-            first_err.append(str(e)[:70])
-            if p:
-                items += items_from_product(shop, from_suggest(p), cfg)
-    status = "ok" if errors == 0 else ("partial" if good else "failed")
-    detail = f"{len(items)} matching listings" + (f", {errors} request errors (e.g. {first_err[0]})" if errors else "")
+    status = "ok" if not err else ("partial" if items else "failed")
+    detail = f"{len(items)} listings from {pages} catalog page(s)" + (f"; {err}" if err else "")
     return items, status, detail
 
 
@@ -264,7 +316,7 @@ def check_form(url, cfg):
             except Exception:
                 pass
     blob = norm(title + " " + desc)
-    lines = [l["id"] for l in cfg["lines"] if all(has_term(blob, x) for x in l["must_match_all"])]
+    lines = [s["id"] for s in alert_set_objs(cfg) if any(has_term(blob, a) for a in s["aliases"])]
     is_pokemon = has_term(blob, "pokemon")
     return {
         "id": "form:" + form_key(final if "/forms/" in final else url),
@@ -345,7 +397,7 @@ def check_drawing(dp, cfg):
             return {**base, "state": "blocked", "detail": "page didn't return readable data — open the link to check"}
         strings = all_strings(json.loads(m.group(1)), [])
         blob = norm(" ".join(s for s in strings if len(s) < 400))
-        hits = [l["name"] for l in cfg["lines"] if all(has_term(blob, x) for x in l["must_match_all"])]
+        hits = [s["name"] for s in alert_set_objs(cfg) if any(has_term(blob, a) for a in s["aliases"]) and not has_term(blob, "japanese")]
         if hits:
             return {**base, "state": "possible", "lines": hits,
                     "detail": "page mentions " + ", ".join(hits) + " — open it (signed-in Walmart app) to confirm and enter yourself"}
@@ -358,68 +410,68 @@ def check_drawing(dp, cfg):
 
 
 # ---------------------------------------------------------------- diff + alerts
+# ---------------------------------------------------------------- diff + alerts
 
 def money(x):
     return f"${x:,.2f}" if x is not None else "?"
 
 
-def diff(prev, cur, cfg):
-    """Return list of change events; empty on the very first run (seed)."""
+def diff(prev, prev_items, cur, items, cfg):
+    """Change events. Item changes only for config alert_sets; raffles/drawings always."""
     if not prev:
         return []
-    names = {l["id"]: l["name"] for l in cfg["lines"]}
+    names = {s["id"]: s["name"] for s in cfg["sets"]}
+    watch = {(a["set"], a.get("lang", "en")) for a in cfg.get("alert_sets", [])}
     ev = []
-    ok_shops = {s["id"].split(":", 1)[1] for s in cur["sources"] if s["id"].startswith("shop:") and s["ok"]}
-    pi = {i["id"]: i for i in prev.get("items", [])}
-    ci = {i["id"]: i for i in cur["items"]}
+    ok_shops = {s["id"].split(":", 1)[1] for s in cur["sources"] if s["id"].startswith("shop:") and s.get("status") == "ok"}
+    pi = {i["id"]: i for i in prev_items if (i["set"], i["lang"]) in watch}
+    ci = {i["id"]: i for i in items if (i["set"], i["lang"]) in watch}
     for k, i in ci.items():
-        p = pi.get(k)
         if i.get("stale"):
             continue
+        p = pi.get(k)
         tag = "near MSRP" if i["tier"] == "near_msrp" else ("above MSRP" if i["tier"] == "markup" else "MSRP n/a")
+        base = {"set": i["set"], "url": i["url"]}
         if p is None:
             if i["available"]:
-                ev.append({"kind": "new_listing", "alert": i["tier"] != "markup", "line": i["line"], "url": i["url"],
-                           "title": f"New: {i['title']}",
-                           "text": f"{i['shop_name']} {money(i['price'])} ({tag}){' preorder' if i['preorder'] else ''} — in stock"})
+                ev.append({**base, "kind": "new_listing", "alert": i["tier"] != "markup", "title": f"New: {i['title']}",
+                           "text": f"{i['shop_name']} {money(i['price'])} ({tag}){' preorder' if i['preorder'] else ''}"})
             continue
         if i["available"] and not p["available"]:
-            ev.append({"kind": "back_in_stock", "alert": i["tier"] != "markup", "line": i["line"], "url": i["url"],
-                       "title": f"In stock: {i['title']}", "text": f"{i['shop_name']} {money(i['price'])} ({tag})"})
+            ev.append({**base, "kind": "back_in_stock", "alert": i["tier"] != "markup", "title": f"In stock: {i['title']}",
+                       "text": f"{i['shop_name']} {money(i['price'])} ({tag})"})
         elif not i["available"] and p["available"]:
-            ev.append({"kind": "sold_out", "alert": False, "line": i["line"], "url": i["url"],
-                       "title": f"Sold out: {i['title']}", "text": f"{i['shop_name']} (was {money(p['price'])})"})
+            ev.append({**base, "kind": "sold_out", "alert": False, "title": f"Sold out: {i['title']}",
+                       "text": f"{i['shop_name']} (was {money(p['price'])})"})
         if abs(i["price"] - p["price"]) >= 0.5:
             drop = i["price"] < p["price"]
             big = drop and (p["price"] - i["price"]) / max(p["price"], 0.01) >= 0.05
             became_near = i["tier"] == "near_msrp" and p.get("tier") != "near_msrp"
-            ev.append({"kind": "price_change", "alert": bool(i["available"] and (big or became_near)),
-                       "line": i["line"], "url": i["url"],
+            ev.append({**base, "kind": "price_change", "alert": bool(i["available"] and (big or became_near)),
                        "title": f"Price {'drop' if drop else 'up'}: {i['title']}",
                        "text": f"{i['shop_name']} {money(p['price'])} → {money(i['price'])} ({tag})"})
     for k, p in pi.items():
         if k not in ci and p["shop"] in ok_shops and p["available"]:
-            ev.append({"kind": "removed", "alert": False, "line": p["line"], "url": p["url"],
+            ev.append({"set": p["set"], "url": p["url"], "kind": "removed", "alert": False,
                        "title": f"Listing gone: {p['title']}", "text": p["shop_name"]})
     pr = {r["id"]: r for r in prev.get("raffles", [])}
     for r in cur["raffles"]:
         p = pr.get(r["id"])
         lines = ", ".join(names.get(x, x) for x in r["lines"]) or "Pokémon (set not named)"
         if r["state"] == "open" and (p is None or p["state"] != "open"):
-            ev.append({"kind": "raffle_open", "alert": True, "line": r["lines"][0] if r["lines"] else "local",
-                       "url": r["url"], "title": f"Raffle OPEN: {r['shop_name']}",
-                       "text": f"{r['title']} — {lines}. Enter yourself via the form."})
+            ev.append({"kind": "raffle_open", "alert": True, "set": "raffle", "url": r["url"],
+                       "title": f"Raffle OPEN: {r['shop_name']}", "text": f"{r['title']} — {lines}. Enter yourself via the form."})
         elif r["state"] == "closed" and p is not None and p["state"] == "open":
-            ev.append({"kind": "raffle_closed", "alert": True, "line": r["lines"][0] if r["lines"] else "local",
-                       "url": r["url"], "title": f"Raffle closed: {r['shop_name']}", "text": r["title"]})
+            ev.append({"kind": "raffle_closed", "alert": True, "set": "raffle", "url": r["url"],
+                       "title": f"Raffle closed: {r['shop_name']}", "text": r["title"]})
     pd = {d["id"]: d for d in prev.get("drawings", [])}
     for d in cur["drawings"]:
         p = pd.get(d["id"], {})
         if d["state"] == "possible" and p.get("state") != "possible":
-            ev.append({"kind": "drawing", "alert": True, "line": "drawing", "url": d["url"],
+            ev.append({"kind": "drawing", "alert": True, "set": "drawing", "url": d["url"],
                        "title": f"Check now: {d['name']}", "text": d["detail"]})
         elif p.get("state") == "possible" and d["state"] == "none":
-            ev.append({"kind": "drawing_gone", "alert": True, "line": "drawing", "url": d["url"],
+            ev.append({"kind": "drawing_gone", "alert": True, "set": "drawing", "url": d["url"],
                        "title": f"Gone: {d['name']}", "text": "drawing no longer shown"})
     return ev
 
@@ -450,15 +502,33 @@ def send_ntfy(events, topic, dashboard):
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- main
 
-def fingerprint(st):
-    core = {
-        "items": sorted((i["id"], i["price"], i["available"], i["title"]) for i in st["items"]),
-        "raffles": sorted((r["id"], r["state"], r.get("on_page_now")) for r in st["raffles"]),
-        "drawings": sorted((d["id"], d["state"]) for d in st["drawings"]),
-        "sources": sorted((s["id"], s.get("status", s["ok"])) for s in st["sources"]),
-    }
-    return hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest()
+def load_prev():
+    """Previous state: prefer the live Pages copy (no commits needed), fall back to the repo copy."""
+    base = os.environ.get("DASHBOARD_URL", "").rstrip("/")
+    if base:
+        try:
+            st = fetch_json(f"{base}/data/status.json?t={int(time.time())}")
+            its = fetch_json(f"{base}/data/items.json?t={int(time.time())}")
+            if st.get("schema") == 2:
+                return st, its.get("items", [])
+        except Exception as e:
+            print("live previous state unavailable:", str(e)[:80])
+    try:
+        st = json.load(open(STATUS_PATH))
+        its = json.load(open(ITEMS_PATH)).get("items", [])
+        if st.get("schema") == 2:
+            return st, its
+    except Exception:
+        pass
+    return None, []
+
+
+def fingerprint(items, st):
+    core = [sorted((i["id"], i["price"], i["available"]) for i in items),
+            sorted((r["id"], r["state"]) for r in st["raffles"]), sorted((d["id"], d["state"]) for d in st["drawings"])]
+    return hashlib.sha256(json.dumps(core).encode()).hexdigest()
 
 
 def main():
@@ -466,83 +536,88 @@ def main():
     for s in cfg["shopify_shops"]:
         if any(b in s["domain"] for b in cfg.get("blocked_domains", [])):
             sys.exit(f"Refusing blocked/fake domain {s['domain']}")
-    prev = None
-    if os.path.exists(STATUS_PATH):
-        try:
-            prev = json.load(open(STATUS_PATH))
-        except Exception:
-            prev = None
+    prev, prev_items = load_prev()
     checked = now_iso()
+    seed = prev is None
+    if prev and (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(prev["last_checked"].replace("Z", "+00:00"))).total_seconds() > 6 * 3600:
+        print("previous state is older than 6h: re-seeding without alerts")
+        seed = True
     items, sources = [], []
-    prev_items = (prev or {}).get("items", [])
-    with cf.ThreadPoolExecutor(4) as ex:
+    deadline = time.time() + float(os.environ.get("SHOP_BUDGET_SECONDS", "360"))
+    with cf.ThreadPoolExecutor(6) as ex:
         draw_f = [ex.submit(check_drawing, d, cfg) for d in cfg.get("drawing_pages", [])]
         raffle_f = ex.submit(check_raffles, cfg)
-        shops = cfg["shopify_shops"]
-        rot = dt.datetime.now(dt.timezone.utc).hour % max(1, len(shops))
-        order = shops[:1] + (shops[1:][rot:] + shops[1:][:rot])  # CromaTCG (local) always first; rotate the rest
-        budget_end = time.time() + float(os.environ.get("SHOP_BUDGET_SECONDS", "420"))
-        for s in order:  # one shop at a time, paced, to stay under Shopify rate limits
-            if time.time() > budget_end:
-                its, status, detail = [], "skipped", "skipped this run (time budget) — showing last-known listings"
-            else:
-                try:
-                    its, status, detail = check_shop(s, cfg)
-                except Exception as e:
-                    its, status, detail = [], "failed", f"error: {str(e)[:80]}"
+        shop_f = {s["id"]: ex.submit(scan_shop, s, cfg, deadline) for s in cfg["shopify_shops"]}
+        for s in cfg["shopify_shops"]:
+            try:
+                its, status, detail = shop_f[s["id"]].result()
+            except Exception as e:
+                its, status, detail = [], "failed", f"error: {str(e)[:80]}"
             if status != "ok":  # keep last-known listings we couldn't re-read, marked stale
                 seen = {i["id"] for i in its}
                 its += [dict(i, stale=True) for i in prev_items if i["shop"] == s["id"] and i["id"] not in seen]
             items += its
             sources.append({"id": "shop:" + s["id"], "name": s["name"], "url": f"https://{s['domain']}",
                             "ok": status == "ok", "status": status, "detail": detail, "kind": "shop"})
-        idx = {"shop:" + x["id"]: n for n, x in enumerate(shops)}
-        sources.sort(key=lambda x: idx.get(x["id"], 999))
         raffles, rsrc = raffle_f.result()
         drawings = [f.result() for f in draw_f]
     sources += rsrc
     for d in drawings:
         sources.append({"id": "drawing:" + d["id"], "name": d["name"], "url": d["url"],
                         "ok": d["state"] != "blocked", "detail": d["detail"], "kind": "drawing"})
-    # carry first_seen / last_change
-    pi = {i["id"]: i for i in (prev or {}).get("items", [])}
+    # de-duplicate (same product reachable through two collections)
+    uniq = {}
     for i in items:
-        p = pi.get(i["id"])
-        i["first_seen"] = p.get("first_seen", checked) if p else checked
-        changed = not p or p["price"] != i["price"] or p["available"] != i["available"]
-        i["last_change"] = checked if changed else p.get("last_change", checked)
-    items.sort(key=lambda i: (i["line"], not i["available"], i["price"]))
-    cur = {
-        "schema": 1,
-        "last_checked": checked,
-        "lines": [{"id": l["id"], "name": l["name"]} for l in cfg["lines"]],
-        "items": items,
-        "raffles": raffles,
-        "drawings": drawings,
-        "sources": sources,
-    }
-    events = diff(prev, cur, cfg)
-    hist = (prev or {}).get("history", [])
-    if prev is None:
-        hist = [{"ts": checked, "kind": "seed", "line": "", "title": "Watcher started",
-                 "text": f"Tracking {len(items)} listings, {len(raffles)} raffle form(s)", "url": ""}]
-    hist = [dict(e, ts=checked) for e in events] + hist
-    cur["history"] = hist[:HISTORY_LIMIT]
-    cur["fingerprint"] = fingerprint(cur)
-    changed = prev is None or prev.get("fingerprint") != cur["fingerprint"] or bool(events)
-    cur["last_data_change"] = checked if changed else (prev or {}).get("last_data_change", checked)
-    os.makedirs(os.path.dirname(STATUS_PATH), exist_ok=True)
+        uniq.setdefault(i["id"], i)
+    items = sorted(uniq.values(), key=lambda i: (i["lang"], i["set"], not i["available"], i["price"]))
+
+    # per-language set summary for the home screen
+    langs = []
+    for L in cfg["languages"]:
+        sets = []
+        for s in cfg["sets"]:
+            its = [i for i in items if i["lang"] == L["id"] and i["set"] == s["id"]]
+            if not its:
+                continue
+            ins = [i for i in its if i["available"]]
+            near = [i["price"] for i in ins if i["tier"] == "near_msrp"]
+            sets.append({"id": s["id"], "listings": len(its), "in_stock": len(ins),
+                         "cheapest": min((i["price"] for i in ins), default=None),
+                         "near_msrp": len(near)})
+        if sets:
+            langs.append({**L, "sets": sets, "listings": sum(x["listings"] for x in sets)})
+    manifest = {}
+    mpath = os.path.join(ROOT, "docs", "assets", "sets", "manifest.json")
+    if os.path.exists(mpath):
+        manifest = json.load(open(mpath))
+    set_meta = []
+    for s in cfg["sets"]:
+        logos = {k.rsplit("-", 1)[1]: "assets/sets/" + v["file"] for k, v in manifest.items() if k.rsplit("-", 1)[0] == s["id"]}
+        set_meta.append({"id": s["id"], "name": s["name"], "era": s["era"], "code": s["code"], "logos": logos})
+
+    cur = {"schema": 2, "last_checked": checked, "languages": langs, "sets": set_meta,
+           "groups": GROUP_ORDER, "alert_sets": cfg.get("alert_sets", []),
+           "raffles": raffles, "drawings": drawings, "sources": sources,
+           "counts": {"items": len(items), "in_stock": sum(i["available"] for i in items)}}
+    events = [] if seed else diff(prev, prev_items, cur, items, cfg)
+    hist = (prev or {}).get("history", []) if prev else []
+    if seed:
+        hist = [{"ts": checked, "kind": "seed", "set": "", "title": "Watcher (re)started",
+                 "text": f"Tracking {len(items)} listings across {len(langs)} languages", "url": ""}] + hist
+    cur["history"] = ([dict(e, ts=checked) for e in events] + hist)[:HISTORY_LIMIT]
+    cur["fingerprint"] = fingerprint(items, cur)
+    changed = seed or (prev or {}).get("fingerprint") != cur["fingerprint"]
+    cur["last_data_change"] = checked if changed else prev.get("last_data_change", checked)
+    os.makedirs(DATA_DIR, exist_ok=True)
     with open(STATUS_PATH, "w") as fh:
         json.dump(cur, fh, indent=1, ensure_ascii=False)
-    dashboard = os.environ.get("DASHBOARD_URL", "")
-    send_ntfy(events, os.environ.get("NTFY_TOPIC", "").strip(), dashboard)
-    print(f"items={len(items)} raffles={len(raffles)} events={len(events)} alerts={sum(e['alert'] for e in events)} changed={changed}")
+    with open(ITEMS_PATH, "w") as fh:
+        json.dump({"last_checked": checked, "items": items}, fh, ensure_ascii=False, separators=(",", ":"))
+    send_ntfy(events, os.environ.get("NTFY_TOPIC", "").strip(), os.environ.get("DASHBOARD_URL", ""))
+    print(f"items={len(items)} langs={[ (l['id'], l['listings'], len(l['sets'])) for l in langs]} raffles={len(raffles)} "
+          f"events={len(events)} alerts={sum(e['alert'] for e in events)} seed={seed}")
     for s in sources:
-        print(("OK   " if s["ok"] else "FAIL ") + s["name"] + ": " + s["detail"])
-    out = os.environ.get("GITHUB_OUTPUT")
-    if out:
-        with open(out, "a") as fh:
-            fh.write(f"changed={'true' if changed else 'false'}\n")
+        print(("OK   " if s["ok"] else "WARN ") + s["name"] + ": " + s["detail"])
 
 
 if __name__ == "__main__":

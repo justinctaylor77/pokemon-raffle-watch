@@ -1,110 +1,174 @@
 (function () {
   "use strict";
   const TZ = "America/Denver";
-  const $ = (id) => document.getElementById(id);
+  const app = document.getElementById("app");
+  const q = document.getElementById("q");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = (u) => (/^https:\/\//i.test(u || "") ? u : "#");
-  const fmt = (iso) => {
-    if (!iso) return "—";
-    const d = new Date(iso);
-    return d.toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " MT";
-  };
-  const ago = (iso) => {
-    const m = Math.round((Date.now() - new Date(iso)) / 60000);
-    if (m < 1) return "just now";
-    if (m < 60) return m + " min ago";
-    const h = Math.round(m / 60);
-    return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago";
-  };
-  const money = (x) => (x == null ? "?" : "$" + Number(x).toFixed(2));
-  let DATA = null;
+  const safe = (u) => (/^https:\/\//i.test(u || "") ? u : "#");
+  const money = (x) => (x == null ? "—" : "$" + Number(x).toFixed(2));
+  const fmt = (iso) => iso ? new Date(iso).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " MT" : "—";
+  const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 2880 ? Math.round(m / 60) + " hr ago" : Math.round(m / 1440) + " days ago"; };
+  const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
-  function itemRow(i) {
-    const tier = i.tier === "near_msrp" ? '<span class="pill near">near MSRP</span>' : i.tier === "markup" ? '<span class="pill markup">above MSRP</span>' : '<span class="pill unk">MSRP n/a</span>';
-    const stock = i.available ? '<span class="pill in">In stock</span>' : '<span class="pill out">Sold out</span>';
-    const msrp = i.msrp ? `<span>ref MSRP ${money(i.msrp)}</span>` : "";
-    return `<div class="item">
-      <a class="t" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a>
-      <div class="price">${money(i.price)}</div>
-      <div class="meta">${stock}${tier}${i.preorder ? '<span class="pill unk">preorder</span>' : ""}<span><b>${esc(i.shop_name)}</b> · ${esc(i.region)}</span>${msrp}${i.stale ? '<span class="pill warn">stale – shop unreachable</span>' : ""}</div>
-      <div class="meta" style="justify-content:flex-end">${esc(i.type)}</div>
-    </div>`;
+  let S = null, ITEMS = null, itemsP = null;
+  let lang = LS.get("lang", "en");
+  let F = LS.get("filters", { inStock: true, nearOnly: false });
+  const setById = {};
+  const PALETTE = ["#e3350d", "#2563eb", "#7c3aed", "#0f766e", "#b45309", "#be185d", "#0369a1", "#4d7c0f"];
+
+  function logo(set, lg, big) {
+    const L = set.logos || {};
+    const src = L[lg] || (lg !== "en" ? L.ja : null) || L.en || L.ja;
+    if (src) return `<img src="${esc(src)}" alt="${esc(set.name)} logo" loading="lazy" decoding="async">`;
+    let h = 0; for (const c of set.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const a = PALETTE[h % PALETTE.length], b = PALETTE[(h >> 3) % PALETTE.length];
+    return `<div class="ph" style="background:linear-gradient(135deg,${a},${b})">${esc(set.name)}<small>${esc(set.code)}</small></div>`;
+  }
+  const isAlert = (setId, lg) => (S.alert_sets || []).some((a) => a.set === setId && (a.lang || "en") === lg);
+  const loadItems = () => itemsP || (itemsP = fetch("data/items.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => (ITEMS = j.items)));
+
+  function header() {
+    const stale = Date.now() - new Date(S.last_checked) > 3 * 3600 * 1000;
+    document.getElementById("checked").textContent = (stale ? "⚠ " : "") + "Checked " + fmt(S.last_checked) + " · " + ago(S.last_checked);
   }
 
-  function block(title, list) {
-    if (!list.length) return "";
-    return `<h3>${esc(title)} (${list.length})</h3>` + list.map(itemRow).join("");
-  }
-  function fold(title, list, open) {
-    if (!list.length) return "";
-    return `<details class="grp"${open ? " open" : ""}><summary>${esc(title)} (${list.length}) — cheapest ${money(list[0].price)}</summary>${list.map(itemRow).join("")}</details>`;
+  function langPicker() {
+    return `<div class="langs" role="group" aria-label="Language">${S.languages.map((L) => `
+      <button class="lang" data-lang="${esc(L.id)}" aria-pressed="${L.id === lang}"><span class="f">${L.flag || "🌐"}</span>
+      <span><b>${esc(L.name)}</b><small>${esc(L.label || "")}${L.label ? " · " : ""}${L.sets.length} sets · ${L.listings} listings</small></span></button>`).join("")}</div>`;
   }
 
-  function renderLines() {
-    const showSold = $("showSold").checked;
-    const q = $("q").value.trim().toLowerCase();
-    const match = (i) => !q || (i.title + " " + i.shop_name + " " + i.type).toLowerCase().includes(q);
-    const byPrice = (a, b) => a.price - b.price;
-    let html = "";
-    for (const line of DATA.lines) {
-      const all = DATA.items.filter((i) => i.line === line.id && match(i));
-      const inS = all.filter((i) => i.available).sort(byPrice);
-      const sold = all.filter((i) => !i.available).sort(byPrice);
-      const near = inS.filter((i) => i.tier === "near_msrp");
-      const unk = inS.filter((i) => i.tier === "unknown");
-      const mk = inS.filter((i) => i.tier === "markup");
-      let body = block("Retail — at or near MSRP, in stock", near) || '<p class="empty">Nothing in stock near MSRP right now.</p>';
-      body += fold("In stock, MSRP not known", unk, !!q);
-      body += fold("In stock, above MSRP (marked up)", mk, !!q);
-      if (showSold) body += fold("Sold out", sold, true);
-      else if (sold.length) body += `<p class="empty">${sold.length} sold-out listing(s) hidden.</p>`;
-      html += `<section class="card" id="line-${esc(line.id)}"><h2>${esc(line.name)}</h2>${body}</section>`;
-    }
-    $("lines").innerHTML = html;
+  function setCard(x, lg) {
+    const set = setById[x.id];
+    const near = x.near_msrp ? `<span class="pill near">${x.near_msrp} near MSRP</span>` : "";
+    return `<a class="set" href="#/set/${esc(lg)}/${esc(x.id)}">
+      ${isAlert(x.id, lg) ? '<span class="bell" title="Phone alerts on">🔔</span>' : ""}
+      <div class="logo">${logo(set, lg)}</div>
+      <div class="body"><div class="nm">${esc(set.name)}</div><div class="cd">${esc(set.code)}</div>
+      <div class="st">${x.in_stock ? `<span class="pill in">${x.in_stock} in stock</span>` : '<span class="pill out">none in stock</span>'}${near}</div>
+      <div class="cd" style="margin-top:4px">${x.cheapest != null ? "from " + money(x.cheapest) : ""}</div></div></a>`;
   }
 
-  function render() {
-    const d = DATA;
-    const okCount = d.sources.filter((s) => s.ok).length;
-    const stale = Date.now() - new Date(d.last_checked) > 3 * 3600 * 1000;
-    $("status").innerHTML = `<span>Last checked: <b>${fmt(d.last_checked)}</b> (${ago(d.last_checked)})</span>
-      <span>Last change: <b>${fmt(d.last_data_change)}</b></span>
-      <span>Sources working: <b>${okCount}/${d.sources.length}</b></span>
-      ${stale ? '<span class="pill warn">Checker hasn\'t run in 3+ hours</span>' : '<span class="pill in">Auto-checking hourly</span>'}`;
+  function raffleCard() {
+    const r = S.raffles.map((f) => `<li>${f.state === "open" ? '<span class="pill open">OPEN</span>' : f.state === "closed" ? '<span class="pill out">Closed</span>' : '<span class="pill warn">Unknown</span>'}
+      <a href="${esc(safe(f.url))}" target="_blank" rel="noopener">${esc(f.shop_name)}: ${esc(f.title)}</a> <span class="ts">${esc(f.region || "")}${f.on_page_now ? "" : " · no longer on shop page"}</span></li>`).join("");
+    const d = S.drawings.map((x) => `<li>${x.state === "possible" ? '<span class="pill open">Check now</span>' : x.state === "none" ? '<span class="pill out">Nothing for alert sets</span>' : '<span class="pill warn">Open link to check</span>'}
+      <a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${esc(x.name)}</a><br><span class="ts">${esc(x.detail)}</span></li>`).join("");
+    return `<section class="card" id="raffles"><h2>🎟️ Raffles &amp; drawings</h2>
+      <h3>Local shop raffles</h3><ul class="list">${r || '<li class="empty">No Pokémon raffle forms on local shop pages right now.</li>'}</ul>
+      <p class="ts">Watched: Gamers Asylum (Ogden) pages for Google Form raffles. You enter yourself through the form.</p>
+      <h3>Retailer drawings &amp; invite pages</h3><ul class="list">${d}</ul></section>`;
+  }
 
-    // Hot box: open raffles + possible drawings
-    const hot = [];
-    d.raffles.filter((r) => r.state === "open").forEach((r) => hot.push(`<li><span class="pill open">Raffle open</span> <a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.shop_name)}: ${esc(r.title)}</a></li>`));
-    d.drawings.filter((x) => x.state === "possible").forEach((x) => hot.push(`<li><span class="pill open">Check now</span> <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.name)}</a> — ${esc(x.detail)}</li>`));
-    $("hot").innerHTML = hot.length ? `<section class="card hot"><h2>Act now</h2><ul>${hot.join("")}</ul></section>` : "";
+  function historyCard() {
+    const names = Object.fromEntries(S.sets.map((s) => [s.id, s.name]));
+    const h = S.history.slice(0, 40).map((e) => `<li><span class="ts">${fmt(e.ts)}${names[e.set] ? " · " + esc(names[e.set]) : ""}</span><br>${e.url ? `<a href="${esc(safe(e.url))}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)} — ${esc(e.text)}</li>`).join("");
+    return `<section class="card"><h2>🕒 Recent changes</h2><p class="ts">Tracked for the 🔔 alert sets plus raffles and drawings.</p><ol class="list">${h || '<li class="empty">No changes yet.</li>'}</ol></section>`;
+  }
 
-    $("jump").innerHTML = d.lines.map((l) => `<a href="#line-${esc(l.id)}">${esc(l.name)}</a>`).join("") + '<a href="#local">Local raffles</a><a href="#drawings-h">Drawings</a><a href="#changes">Changes</a>';
-    renderLines();
+  function aboutCard() {
+    const src = S.sources.map((s) => `<li>${s.ok ? "✅" : "⚠️"} <a href="${esc(safe(s.url))}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="ts">${esc(s.detail)}</span></li>`).join("");
+    return `<section class="card"><h2>ℹ️ About this page</h2><ul class="list">
+      <li>Checks ${S.sources.filter((s) => s.kind === "shop").length} card shops' public catalogs every hour. It never signs in, buys, or enters raffles. Every listing links straight to the shop.</li>
+      <li><b>Rumors and social-media chatter aren't covered.</b> A drawing only shows "Check now" when the retailer's own page mentions an alert set.</li>
+      <li>"Near MSRP" means up to about 20% over a reference MSRP (English products only; references are approximate). Prices are before tax and shipping.</li>
+      <li>Phone alerts (🔔) cover only: ${(S.alert_sets || []).map((a) => esc((setById[a.set] || {}).name || a.set) + " (" + esc(a.lang) + ")").join(", ")}, plus raffle and drawing changes.</li></ul>
+      <details><summary>Sources (${S.sources.filter((s) => s.ok).length}/${S.sources.length} working)</summary><ul class="list">${src}</ul></details></section>`;
+  }
 
-    const names = Object.fromEntries(d.lines.map((l) => [l.id, l.name]));
-    $("raffles").innerHTML = d.raffles.length ? d.raffles.map((r) => `<div class="item">
-        <a class="t" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.title)}</a>
-        <div>${r.state === "open" ? '<span class="pill open">OPEN</span>' : r.state === "closed" ? '<span class="pill closed">Closed</span>' : '<span class="pill warn">Unknown</span>'}</div>
-        <div class="meta"><b>${esc(r.shop_name)}</b> · ${esc(r.region)} · ${esc((r.lines || []).map((x) => names[x] || x).join(", ") || "Pokémon (set not named)")}${r.on_page_now ? " · listed on shop page now" : " · not on shop page now"}</div>
-      </div>`).join("") : '<p class="empty">No Pokémon raffle forms found on local shop pages.</p>';
-    $("raffles").innerHTML += '<p class="empty">Watched: Gamers Asylum (Ogden) pages for Google Form raffle links. Enter yourself through the form; pickup and payment rules are on the form.</p>';
+  function home() {
+    const L = S.languages.find((x) => x.id === lang) || S.languages[0];
+    lang = L.id;
+    const byEra = {};
+    for (const x of L.sets) { const e = setById[x.id].era; (byEra[e] = byEra[e] || []).push(x); }
+    const hot = [...S.raffles.filter((r) => r.state === "open").map((r) => `<li><span class="pill open">Raffle open</span> <a href="${esc(safe(r.url))}" target="_blank" rel="noopener">${esc(r.shop_name)}: ${esc(r.title)}</a></li>`),
+      ...S.drawings.filter((d) => d.state === "possible").map((d) => `<li><span class="pill open">Check now</span> <a href="${esc(safe(d.url))}" target="_blank" rel="noopener">${esc(d.name)}</a></li>`)];
+    app.innerHTML = `${hot.length ? `<section class="card hot"><h2>⚡ Act now</h2><ul class="list">${hot.join("")}</ul></section>` : ""}
+      <section><h1>Choose a language</h1><p class="muted" style="margin:0 0 6px">Sets shown are the ones shops currently list in that language.</p>${langPicker()}</section>
+      ${Object.entries(byEra).map(([era, xs]) => `<div class="era">${esc(era)}</div><div class="sets">${xs.map((x) => setCard(x, lang)).join("")}</div>`).join("")}
+      <div class="grid2">${raffleCard()}${historyCard()}</div>${aboutCard()}`;
+    app.querySelectorAll(".lang").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; LS.set("lang", lang); home(); }));
+  }
 
-    $("drawings").innerHTML = d.drawings.map((x) => {
-      const pill = x.state === "possible" ? '<span class="pill open">Check now</span>' : x.state === "none" ? '<span class="pill closed">Nothing for your sets</span>' : '<span class="pill warn">Couldn\'t check automatically</span>';
-      return `<div class="item"><a class="t" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.name)}</a><div>${pill}</div><div class="meta">${esc(x.detail)}</div></div>`;
+  function row(i) {
+    const tier = i.tier === "near_msrp" ? '<span class="pill near">near MSRP</span>' : i.tier === "markup" ? '<span class="pill markup">above MSRP</span>' : "";
+    const img = i.img ? `<img class="thumb" src="${esc(safe(i.img))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '<div class="thumb"></div>';
+    return `<div class="row">${img}<div><a class="t" href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.title)}</a>
+      <div class="meta">${i.available ? '<span class="pill in">In stock</span>' : '<span class="pill out">Sold out</span>'}${tier}${i.preorder ? '<span class="pill unk">preorder</span>' : ""}${i.zh ? `<span class="pill unk">${esc(i.zh)}</span>` : ""}${i.stale ? '<span class="pill warn">stale</span>' : ""}<span><b>${esc(i.shop_name)}</b>${i.region && i.region !== "Online shop" ? " · " + esc(i.region) : ""}</span></div></div>
+      <div class="price">${money(i.price)}${i.msrp ? `<small>MSRP ~${money(i.msrp)}</small>` : ""}</div></div>`;
+  }
+
+  function filtersBar() {
+    return `<div class="filters"><button class="chip" data-f="inStock" aria-pressed="${!!F.inStock}">In stock only</button>
+      <button class="chip" data-f="nearOnly" aria-pressed="${!!F.nearOnly}">Near MSRP only</button></div>`;
+  }
+  function bindFilters(rerender) {
+    app.querySelectorAll(".chip[data-f]").forEach((b) => b.addEventListener("click", () => { F[b.dataset.f] = !F[b.dataset.f]; LS.set("filters", F); rerender(); }));
+  }
+  const applyF = (xs) => xs.filter((i) => (!F.inStock || i.available) && (!F.nearOnly || i.tier === "near_msrp"));
+
+  function groupLists(list) {
+    const groups = {};
+    for (const i of list) (groups[i.group] = groups[i.group] || []).push(i);
+    const order = (S.groups || []).concat(Object.keys(groups).filter((g) => !(S.groups || []).includes(g)));
+    return order.filter((g) => groups[g]).map((g) => {
+      const xs = groups[g].sort((a, b) => (b.available - a.available) || a.price - b.price);
+      const near = xs.filter((i) => i.tier === "near_msrp"), mk = xs.filter((i) => i.tier === "markup"), un = xs.filter((i) => i.tier === "unknown");
+      const part = (t, a) => a.length ? `<div class="sub">${t} (${a.length})</div>${a.map(row).join("")}` : "";
+      const body = near.length || mk.length ? part("At / near MSRP", near) + part("Above MSRP (marked up)", mk) + part("MSRP not known", un) : un.map(row).join("");
+      return `<section class="card"><h2>${esc(g)} <span class="ts">${xs.length}</span></h2>${body}</section>`;
     }).join("");
-
-    const hist = d.history.slice(0, 60);
-    $("history").innerHTML = hist.length ? hist.map((h) => `<li><span class="ts">${fmt(h.ts)}</span><br>${h.url ? `<a href="${esc(safeUrl(h.url))}" target="_blank" rel="noopener">${esc(h.title)}</a>` : esc(h.title)} — ${esc(h.text)}</li>`).join("") : '<li class="empty">No changes yet.</li>';
-
-    $("sources").innerHTML = d.sources.map((s) => `<div class="src"><span>${s.ok ? "✅" : "⚠️"} <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.name)}</a></span><span class="meta">${esc(s.detail)}</span></div>`).join("");
   }
 
-  ["showSold"].forEach((id) => $(id).addEventListener("change", renderLines));
-  $("q").addEventListener("input", renderLines);
+  async function setPage(lg, id) {
+    const set = setById[id];
+    if (!set) return home();
+    app.innerHTML = `<p class="muted pad">Loading listings…</p>`;
+    await loadItems();
+    const draw = () => {
+      const all = ITEMS.filter((i) => i.set === id && i.lang === lg);
+      const shown = applyF(all);
+      const L = S.languages.find((x) => x.id === lg) || { name: lg };
+      app.innerHTML = `<a class="back" href="#/">← All ${esc(L.name)} sets</a>
+        <section class="card"><div class="sethead"><div class="logo">${logo(set, lg, true)}</div><div><h1>${esc(set.name)}</h1>
+        <div class="muted">${esc(set.code)} · ${esc(set.era)} · ${esc(L.name)}</div>
+        <div class="meta">${all.filter((i) => i.available).length} in stock of ${all.length} listings${isAlert(id, lg) ? " · 🔔 phone alerts on" : ""}</div></div></div>${filtersBar()}</section>
+        ${shown.length ? groupLists(shown) : `<p class="empty pad">Nothing matches the filters. ${F.inStock || F.nearOnly ? "Try turning filters off." : ""}</p>`}`;
+      bindFilters(draw);
+      window.scrollTo(0, 0);
+    };
+    draw();
+  }
 
-  fetch("data/status.json?t=" + Date.now(), { cache: "no-store" })
-    .then((r) => r.json())
-    .then((j) => { DATA = j; render(); })
-    .catch((e) => { $("status").textContent = "Couldn't load data: " + e; });
+  async function searchPage(term) {
+    app.innerHTML = `<p class="muted pad">Searching…</p>`;
+    await loadItems();
+    const draw = () => {
+      const words = term.toLowerCase().split(/\s+/).filter(Boolean);
+      const L = S.languages.find((x) => x.id === lang) || { name: lang };
+      const hay = (i) => (i.title + " " + i.shop_name + " " + i.type + " " + (setById[i.set] || {}).name).toLowerCase();
+      const res = applyF(ITEMS.filter((i) => i.lang === lang && words.every((w) => hay(i).includes(w)))).sort((a, b) => (b.available - a.available) || a.price - b.price);
+      app.innerHTML = `<a class="back" href="#/">← Home</a><section class="card"><h1>“${esc(term)}”</h1><div class="muted">${res.length} ${esc(L.name)} listing(s), cheapest first</div>${filtersBar()}</section>
+        <section class="card">${res.slice(0, 150).map(row).join("") || '<p class="empty">No matches.</p>'}${res.length > 150 ? '<p class="ts">Showing the first 150.</p>' : ""}</section>`;
+      bindFilters(draw);
+    };
+    draw();
+  }
+
+  function route() {
+    if (!S) return;
+    const h = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    if (h[0] === "set" && h[1] && h[2]) { lang = h[1]; LS.set("lang", lang); return setPage(h[1], h[2]); }
+    if (h[0] === "search" && h[1]) return searchPage(h.slice(1).join("/"));
+    q.value = "";
+    home();
+  }
+
+  let qt = null;
+  q.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { const v = q.value.trim(); location.hash = v ? "#/search/" + encodeURIComponent(v) : "#/"; }, 350); });
+  window.addEventListener("hashchange", route);
+
+  fetch("data/status.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => {
+    S = j; S.sets.forEach((s) => (setById[s.id] = s)); header(); route(); loadItems();
+  }).catch((e) => { app.innerHTML = `<p class="pad">Couldn't load data: ${esc(e)}</p>`; });
 })();

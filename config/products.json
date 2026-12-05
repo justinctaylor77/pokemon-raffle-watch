@@ -1,58 +1,8 @@
 {
   "_comment": "Edit this file to change what the checker watches. See README.md. Only add legitimate shops; never add pokemonscenters.com or pokemonstoreus.com (fake sites).",
-  "lines": [
-    {
-      "id": "30th",
-      "name": "30th Celebration",
-      "queries": [
-        "30th celebration",
-        "30th celebration elite trainer box",
-        "30th celebration tin",
-        "30th celebration binder",
-        "30th celebration ultra premium",
-        "30th celebration booster bundle"
-      ],
-      "must_match_all": [
-        "30th",
-        "celebration"
-      ]
-    },
-    {
-      "id": "delta-reign",
-      "name": "Delta Reign (ME06)",
-      "queries": [
-        "delta reign",
-        "delta reign elite trainer box",
-        "delta reign booster"
-      ],
-      "must_match_all": [
-        "delta reign"
-      ]
-    },
-    {
-      "id": "flowing-fists",
-      "name": "Flowing Fists (ME07)",
-      "queries": [
-        "flowing fists",
-        "flowing fists elite trainer box",
-        "flowing fists booster"
-      ],
-      "must_match_all": [
-        "flowing fists"
-      ]
-    }
-  ],
   "exclude_words": [
-    "japanese",
-    "chinese",
-    "korean",
-    "simplified",
-    "traditional",
     "thai",
     "indonesian",
-    "[jp]",
-    "(jp)",
-    " jp ",
     "keychain",
     "figurine",
     "blind box",
@@ -79,115 +29,51 @@
     "event",
     "ticket",
     "tournament",
-    "league"
+    "league",
+    "promo set",
+    "(3 cards)",
+    "promo card only"
   ],
   "near_msrp_tolerance": 1.2,
   "msrp_reference": [
     {
       "type": "Pokémon Center ETB",
-      "match": [
-        "pokemon center",
-        "elite trainer"
-      ],
       "msrp": 59.99
     },
     {
-      "type": "Ultra-Premium Collection",
-      "match_any": [
-        "ultra premium",
-        "ultra-premium",
-        "upc"
-      ],
-      "msrp": 179.99
-    },
-    {
       "type": "Elite Trainer Box",
-      "match_any": [
-        "elite trainer",
-        " etb"
-      ],
       "msrp": 49.99,
       "line_overrides": {
         "30th": 59.99
       }
     },
     {
-      "type": "Booster Bundle",
-      "match": [
-        "booster bundle"
-      ],
-      "msrp": 26.99
+      "type": "Ultra-Premium Collection",
+      "msrp": 179.99,
+      "line_overrides": {}
     },
     {
       "type": "Booster Box",
-      "match_any": [
-        "booster box",
-        "booster display",
-        "display box"
-      ],
       "msrp": 161.64
     },
     {
-      "type": "Build & Battle",
-      "match_any": [
-        "build & battle",
-        "build and battle",
-        "build battle"
-      ],
-      "msrp": 21.99
+      "type": "Booster Bundle",
+      "msrp": 26.99
     },
     {
-      "type": "3-Pack Blister",
-      "match_any": [
-        "3 pack blister",
-        "3-pack blister",
-        "3 pack",
-        "3-pack"
-      ],
-      "msrp": 13.99
+      "type": "Build & Battle",
+      "msrp": 21.99
     },
     {
       "type": "Binder Collection",
-      "match": [
-        "binder"
-      ],
       "msrp": 31.99
     },
     {
-      "type": "Mini Tin",
-      "match": [
-        "mini tin"
-      ],
-      "msrp": null
-    },
-    {
       "type": "Tin",
-      "match": [
-        "tin"
-      ],
       "msrp": 21.99
     },
     {
-      "type": "Sleeved Booster Pack",
-      "match": [
-        "sleeved"
-      ],
-      "msrp": 4.99
-    },
-    {
-      "type": "Single Pack Blister",
-      "match_any": [
-        "single pack blister",
-        "1 pack blister",
-        "checklane"
-      ],
-      "msrp": null
-    },
-    {
       "type": "Booster Pack",
-      "match": [
-        "booster pack"
-      ],
       "msrp": 4.99
     }
   ],
@@ -299,24 +185,6 @@
       "domain": "thecollectionrealm.com"
     }
   ],
-  "pinned_shopify_handles": [
-    {
-      "shop": "cromatcg",
-      "handle": "pokemon-me06-delta-reign-elite-trainer-box"
-    },
-    {
-      "shop": "cromatcg",
-      "handle": "pokemon-me06-delta-reign-pokemon-center-elite-trainer-box"
-    },
-    {
-      "shop": "cromatcg",
-      "handle": "pokemon-30th-celebration-mini-tin"
-    },
-    {
-      "shop": "cromatcg",
-      "handle": "pokemon-30th-celebration-tin"
-    }
-  ],
   "raffle_pages": [
     {
       "id": "gamers-asylum",
@@ -357,5 +225,823 @@
   "blocked_domains": [
     "pokemonscenters.com",
     "pokemonstoreus.com"
-  ]
+  ],
+  "sets": [
+    {
+      "id": "30th",
+      "name": "30th Celebration",
+      "era": "Special",
+      "code": "30th / M6a",
+      "aliases": [
+        "30th celebration",
+        "30th celebrations",
+        "m6a"
+      ],
+      "logos": {
+        "en": "30th Celebration Logo EN",
+        "ja": "30th Celebration Logo JP"
+      }
+    },
+    {
+      "id": "flowing-fists",
+      "name": "Flowing Fists",
+      "era": "Mega Evolution",
+      "code": "ME07",
+      "aliases": [
+        "flowing fists",
+        "me07"
+      ],
+      "logos": {
+        "en": "Flowing Fists logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "delta-reign",
+      "name": "Delta Reign",
+      "era": "Mega Evolution",
+      "code": "ME06",
+      "aliases": [
+        "delta reign",
+        "me06"
+      ],
+      "logos": {
+        "en": "Delta Reign logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "pitch-black",
+      "name": "Pitch Black",
+      "era": "Mega Evolution",
+      "code": "ME05",
+      "aliases": [
+        "pitch black",
+        "me05"
+      ],
+      "logos": {
+        "en": "Pitch Black logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "chaos-rising",
+      "name": "Chaos Rising",
+      "era": "Mega Evolution",
+      "code": "ME04",
+      "aliases": [
+        "chaos rising",
+        "me04"
+      ],
+      "logos": {
+        "en": "Chaos Rising logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "perfect-order",
+      "name": "Perfect Order",
+      "era": "Mega Evolution",
+      "code": "ME03",
+      "aliases": [
+        "perfect order",
+        "me03"
+      ],
+      "logos": {
+        "en": "Perfect Order logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "ascended-heroes",
+      "name": "Ascended Heroes",
+      "era": "Mega Evolution",
+      "code": "ME2.5",
+      "aliases": [
+        "ascended heroes",
+        "me2.5",
+        "me02.5"
+      ],
+      "logos": {
+        "en": "Ascended Heroes logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "phantasmal-flames",
+      "name": "Phantasmal Flames",
+      "era": "Mega Evolution",
+      "code": "ME02",
+      "aliases": [
+        "phantasmal flames",
+        "me02"
+      ],
+      "logos": {
+        "en": "Phantasmal Flames logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "storm-emeralda",
+      "name": "Storm Emeralda",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M6",
+      "aliases": [
+        "storm emeralda"
+      ],
+      "logos": {
+        "ja": "Storm Emeralda logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "abyss-eye",
+      "name": "Abyss Eye",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M5",
+      "aliases": [
+        "abyss eye"
+      ],
+      "logos": {
+        "ja": "Abyss Eye logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "ninja-spinner",
+      "name": "Ninja Spinner",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M4",
+      "aliases": [
+        "ninja spinner"
+      ],
+      "logos": {
+        "ja": "Ninja Spinner logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "nihil-zero",
+      "name": "Nihil Zero",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M3",
+      "aliases": [
+        "nihil zero",
+        "munikis zero",
+        "nullifying zero"
+      ],
+      "logos": {
+        "ja": "M3 Logo JP"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "mega-dream",
+      "name": "MEGA Dream ex",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M2a",
+      "aliases": [
+        "mega dream",
+        "m2a"
+      ],
+      "logos": {
+        "ja": "MEGA Dream ex logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "inferno-x",
+      "name": "Inferno X",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M2",
+      "aliases": [
+        "inferno x"
+      ],
+      "logos": {
+        "ja": "Inferno X logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "mega-brave",
+      "name": "Mega Brave",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M1L",
+      "aliases": [
+        "mega brave",
+        "m1l"
+      ],
+      "logos": {
+        "ja": "M1L Logo JP"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "mega-symphonia",
+      "name": "Mega Symphonia",
+      "era": "MEGA (Japan/Asia)",
+      "code": "M1S",
+      "aliases": [
+        "mega symphonia",
+        "m1s"
+      ],
+      "logos": {
+        "ja": "M1S Logo JP"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "mega-evolution",
+      "name": "Mega Evolution",
+      "era": "Mega Evolution",
+      "code": "ME01",
+      "aliases": [
+        "me01",
+        "mega evolution"
+      ],
+      "logos": {
+        "en": "Mega Evolution logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "black-bolt-white-flare",
+      "name": "Black Bolt & White Flare",
+      "era": "Scarlet & Violet",
+      "code": "SV10.5 / SV11",
+      "aliases": [
+        "black bolt",
+        "white flare",
+        "sv10.5",
+        "sv11b",
+        "sv11w"
+      ],
+      "logos": {
+        "en": "Black Bolt logo",
+        "ja": "Black Bolt logo JP"
+      }
+    },
+    {
+      "id": "destined-rivals",
+      "name": "Destined Rivals",
+      "era": "Scarlet & Violet",
+      "code": "SV10",
+      "aliases": [
+        "destined rivals"
+      ],
+      "logos": {
+        "en": "Destined Rivals logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "glory-team-rocket",
+      "name": "Glory of Team Rocket",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV10",
+      "aliases": [
+        "glory of team rocket"
+      ],
+      "logos": {
+        "ja": "SV10 Logo JP"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "heat-wave-arena",
+      "name": "Heat Wave Arena",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV9a",
+      "aliases": [
+        "heat wave arena",
+        "sv9a"
+      ],
+      "logos": {
+        "ja": "SV9a Logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "journey-together",
+      "name": "Journey Together",
+      "era": "Scarlet & Violet",
+      "code": "SV09",
+      "aliases": [
+        "journey together"
+      ],
+      "logos": {
+        "en": "Journey Together logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "battle-partners",
+      "name": "Battle Partners",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV9",
+      "aliases": [
+        "battle partners"
+      ],
+      "logos": {
+        "ja": "Battle Partners logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "prismatic-evolutions",
+      "name": "Prismatic Evolutions",
+      "era": "Scarlet & Violet",
+      "code": "SV8.5",
+      "aliases": [
+        "prismatic evolutions",
+        "prismatic evolution",
+        "sv8.5",
+        "sv08.5"
+      ],
+      "logos": {
+        "en": "Prismatic Evolutions logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "terastal-festival",
+      "name": "Terastal Festival ex",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV8a",
+      "aliases": [
+        "terastal festival",
+        "terastal fest",
+        "terastal festa",
+        "sv8a"
+      ],
+      "logos": {
+        "ja": "SV8a Logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "surging-sparks",
+      "name": "Surging Sparks",
+      "era": "Scarlet & Violet",
+      "code": "SV08",
+      "aliases": [
+        "surging sparks"
+      ],
+      "logos": {
+        "en": "Surging Sparks logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "super-electric-breaker",
+      "name": "Super Electric Breaker",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV8",
+      "aliases": [
+        "super electric breaker"
+      ],
+      "logos": {
+        "ja": "Super Electric Breaker logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "paradise-dragona",
+      "name": "Paradise Dragona",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV7a",
+      "aliases": [
+        "paradise dragona",
+        "sv7a"
+      ],
+      "logos": {
+        "ja": "Paradise Dragona logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "stellar-crown",
+      "name": "Stellar Crown",
+      "era": "Scarlet & Violet",
+      "code": "SV07",
+      "aliases": [
+        "stellar crown"
+      ],
+      "logos": {
+        "en": "Stellar Crown logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "stellar-miracle",
+      "name": "Stellar Miracle",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV7",
+      "aliases": [
+        "stellar miracle"
+      ],
+      "logos": {
+        "ja": "Stellar Miracle logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "shrouded-fable",
+      "name": "Shrouded Fable",
+      "era": "Scarlet & Violet",
+      "code": "SV6.5",
+      "aliases": [
+        "shrouded fable"
+      ],
+      "logos": {
+        "en": "Shrouded Fable logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "night-wanderer",
+      "name": "Night Wanderer",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV6a",
+      "aliases": [
+        "night wanderer",
+        "sv6a"
+      ],
+      "logos": {
+        "ja": "Night Wanderer logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "twilight-masquerade",
+      "name": "Twilight Masquerade",
+      "era": "Scarlet & Violet",
+      "code": "SV06",
+      "aliases": [
+        "twilight masquerade"
+      ],
+      "logos": {
+        "en": "Twilight Masquerade logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "mask-of-change",
+      "name": "Mask of Change",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV6",
+      "aliases": [
+        "mask of change",
+        "transformation mask"
+      ],
+      "logos": {
+        "ja": "SV6 Logo JP"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "temporal-forces",
+      "name": "Temporal Forces",
+      "era": "Scarlet & Violet",
+      "code": "SV05",
+      "aliases": [
+        "temporal forces"
+      ],
+      "logos": {
+        "en": "Temporal Forces logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "crimson-haze",
+      "name": "Crimson Haze",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV5a",
+      "aliases": [
+        "crimson haze",
+        "sv5a"
+      ],
+      "logos": {
+        "ja": "Crimson Haze logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "wild-force",
+      "name": "Wild Force",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV5K",
+      "aliases": [
+        "wild force"
+      ],
+      "logos": {
+        "ja": "Wild Force logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "cyber-judge",
+      "name": "Cyber Judge",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV5M",
+      "aliases": [
+        "cyber judge"
+      ],
+      "logos": {
+        "ja": "Cyber Judge logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "paldean-fates",
+      "name": "Paldean Fates",
+      "era": "Scarlet & Violet",
+      "code": "SV4.5",
+      "aliases": [
+        "paldean fates"
+      ],
+      "logos": {
+        "en": "Paldean Fates logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "shiny-treasure",
+      "name": "Shiny Treasure ex",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV4a",
+      "aliases": [
+        "shiny treasure"
+      ],
+      "logos": {
+        "ja": "Shiny Treasure ex logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "paradox-rift",
+      "name": "Paradox Rift",
+      "era": "Scarlet & Violet",
+      "code": "SV04",
+      "aliases": [
+        "paradox rift"
+      ],
+      "logos": {
+        "en": "Paradox Rift logo"
+      },
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "id": "ancient-roar",
+      "name": "Ancient Roar",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV4K",
+      "aliases": [
+        "ancient roar"
+      ],
+      "logos": {
+        "ja": "Ancient Roar logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "future-flash",
+      "name": "Future Flash",
+      "era": "Scarlet & Violet (Japan/Asia)",
+      "code": "SV4M",
+      "aliases": [
+        "future flash"
+      ],
+      "logos": {
+        "ja": "Future Flash logo"
+      },
+      "languages": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "id": "gem-pack",
+      "name": "Gem Pack",
+      "era": "Scarlet & Violet (China)",
+      "code": "CBB",
+      "aliases": [
+        "gem pack"
+      ],
+      "logos": {},
+      "languages": [
+        "zh"
+      ],
+      "default_lang": "zh"
+    },
+    {
+      "id": "151",
+      "name": "151",
+      "era": "Scarlet & Violet",
+      "code": "SV3.5 / SV2a / 151C",
+      "aliases": [
+        "151",
+        "151c",
+        "sv3.5",
+        "sv2a"
+      ],
+      "logos": {
+        "en": "151 logo",
+        "ja": "Pokemon Card 151 logo"
+      }
+    }
+  ],
+  "alert_sets": [
+    {
+      "set": "30th",
+      "lang": "en"
+    },
+    {
+      "set": "delta-reign",
+      "lang": "en"
+    },
+    {
+      "set": "flowing-fists",
+      "lang": "en"
+    }
+  ],
+  "languages": [
+    {
+      "id": "en",
+      "name": "English",
+      "flag": "🇺🇸"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "flag": "🇯🇵",
+      "label": "日本語"
+    },
+    {
+      "id": "zh",
+      "name": "Chinese",
+      "flag": "🇨🇳",
+      "label": "中文 (Simplified / Traditional)"
+    },
+    {
+      "id": "ko",
+      "name": "Korean",
+      "flag": "🇰🇷",
+      "label": "한국어"
+    }
+  ],
+  "shop_collections": {
+    "zulus": [
+      "pokemon-booster-boxes-1",
+      "pokemon-boxed-sets",
+      "pokemon-elite-trainer-box",
+      "pokemon-imported-product"
+    ],
+    "cnagames": [
+      "pokemon-sealed"
+    ]
+  },
+  "max_pages_per_shop": 32,
+  "lang_hints": {
+    "ja": [
+      "pokemon card 151",
+      "sv2a"
+    ],
+    "zh": [
+      "gem pack",
+      "151c",
+      "collect 151",
+      "cbb1c",
+      "cbb2c",
+      "cbb3c",
+      "cbb4c",
+      "cbb5c",
+      "cbb6c"
+    ]
+  }
 }

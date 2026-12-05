@@ -2,44 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pokémon Raffle Watch</title>
-<meta name="theme-color" content="#d62b2b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23fff' stroke='%23222' stroke-width='8'/><path d='M4 50a46 46 0 0 1 92 0z' fill='%23d62b2b' stroke='%23222' stroke-width='8'/><circle cx='50' cy='50' r='13' fill='%23fff' stroke='%23222' stroke-width='8'/></svg>">
+<meta name="theme-color" content="#e3350d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23fff' stroke='%23222' stroke-width='8'/><path d='M4 50a46 46 0 0 1 92 0z' fill='%23e3350d' stroke='%23222' stroke-width='8'/><circle cx='50' cy='50' r='13' fill='%23fff' stroke='%23222' stroke-width='8'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="ball" aria-hidden="true"></div>
-  <div>
-    <h1>Pokémon Raffle Watch</h1>
-    <p class="sub">30th Celebration · Delta Reign · Flowing Fists — checked automatically every hour</p>
-  </div>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Home"><span class="ball" aria-hidden="true"></span><span><b>Raffle Watch</b><small id="checked">Loading…</small></span></a>
+  <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search sets &amp; products" autocomplete="off"></label>
 </header>
-<main>
-  <section id="status" class="card status">Loading…</section>
-  <section id="hot"></section>
-  <nav id="jump" class="jump"></nav>
-  <div class="controls">
-    <label><input type="checkbox" id="showSold"> Show sold-out listings</label>
-    <input type="search" id="q" placeholder="Filter (e.g. ETB, tin, Croma)">
-  </div>
-  <div id="lines"></div>
-  <section class="card" id="raffles-sec"><h2 id="local">Local Shop Raffles</h2><div id="raffles"></div></section>
-  <section class="card"><h2 id="drawings-h">Drawings &amp; invite pages</h2><div id="drawings"></div></section>
-  <section class="card"><h2 id="changes">Recent changes</h2><ol id="history" class="history"></ol></section>
-  <section class="card"><h2>Sources</h2><div id="sources"></div></section>
-  <section class="card note">
-    <h2>What this does and doesn't cover</h2>
-    <ul>
-      <li>Reads public shop pages only. It never signs in, buys, or enters raffles. Every link takes you to the shop so you can decide.</li>
-      <li><b>Rumors and social-media chatter aren't covered.</b> A drawing only shows as "check now" when the retailer's own page mentions one of your sets.</li>
-      <li>"Near MSRP" means at or under about 20% over a reference MSRP. Reference MSRPs are approximate. Listings without a known MSRP are shown separately.</li>
-      <li>Prices are shop list prices before tax and shipping.</li>
-    </ul>
-  </section>
-</main>
-<footer>Times shown in Mountain Time (MT). Data: <a href="data/status.json">status.json</a></footer>
+<main id="app"><p class="muted pad">Loading…</p></main>
+<footer>Reads public shop pages only — never signs in, buys, or enters raffles. Times in Mountain Time (MT).<br>Set logos: Bulbagarden Archives. Product photos: each shop's listing.</footer>
 <script src="app.js"></script>
 </body>
 </html>

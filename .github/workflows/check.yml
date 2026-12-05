@@ -9,7 +9,7 @@ on:
     paths-ignore: ['docs/data/**', 'README.md']
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -33,16 +33,6 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python3 checker/check.py
-
-      - name: Commit data only when something changed
-        if: steps.check.outputs.changed == 'true'
-        run: |
-          git config user.name "raffle-watch-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/status.json
-          git commit -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          git pull --rebase --autostash || true
-          git push
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

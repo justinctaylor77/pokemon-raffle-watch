@@ -70,7 +70,7 @@ PACE_SECONDS = float(os.environ.get("SHOP_PACE_SECONDS", "1.0"))
 def fetch_json(url, paced=False):
     """GET JSON. paced=True spaces requests out and backs off on HTTP 429 (Shopify rate limits)."""
     hdrs = {"User-Agent": BROWSER_HEADERS["User-Agent"], "Accept": "application/json"}
-    delays = [5, 20, 45]
+    delays = [4, 12]
     for attempt in range(len(delays) + 1):
         if paced:
             with _pace_lock:
@@ -201,10 +201,17 @@ def check_shop(shop, cfg):
             except Exception as e:
                 errors += 1
                 first_err.append(str(e)[:70])
+                if "429" in str(e):
+                    break  # rate-limited even after backing off: stop hammering this shop
+        if first_err and "429" in first_err[-1]:
+            break
     items = []
+    limited = bool(first_err and "429" in first_err[-1])
     for h in sorted(set(found) | pinned):
         p = found.get(h)
-        need_variants = h in pinned or p is None or p.get("price_min") != p.get("price_max")
+        need_variants = not limited and (h in pinned or p is None or p.get("price_min") != p.get("price_max"))
+        if limited and p is None:
+            continue
         if not need_variants:
             items += items_from_product(shop, from_suggest(p), cfg)
             continue
@@ -471,17 +478,26 @@ def main():
     with cf.ThreadPoolExecutor(4) as ex:
         draw_f = [ex.submit(check_drawing, d, cfg) for d in cfg.get("drawing_pages", [])]
         raffle_f = ex.submit(check_raffles, cfg)
-        for s in cfg["shopify_shops"]:  # one shop at a time, paced, to stay under Shopify rate limits
-            try:
-                its, status, detail = check_shop(s, cfg)
-            except Exception as e:
-                its, status, detail = [], "failed", f"error: {str(e)[:80]}"
+        shops = cfg["shopify_shops"]
+        rot = dt.datetime.now(dt.timezone.utc).hour % max(1, len(shops))
+        order = shops[:1] + (shops[1:][rot:] + shops[1:][:rot])  # CromaTCG (local) always first; rotate the rest
+        budget_end = time.time() + float(os.environ.get("SHOP_BUDGET_SECONDS", "420"))
+        for s in order:  # one shop at a time, paced, to stay under Shopify rate limits
+            if time.time() > budget_end:
+                its, status, detail = [], "skipped", "skipped this run (time budget) — showing last-known listings"
+            else:
+                try:
+                    its, status, detail = check_shop(s, cfg)
+                except Exception as e:
+                    its, status, detail = [], "failed", f"error: {str(e)[:80]}"
             if status != "ok":  # keep last-known listings we couldn't re-read, marked stale
                 seen = {i["id"] for i in its}
                 its += [dict(i, stale=True) for i in prev_items if i["shop"] == s["id"] and i["id"] not in seen]
             items += its
             sources.append({"id": "shop:" + s["id"], "name": s["name"], "url": f"https://{s['domain']}",
                             "ok": status == "ok", "status": status, "detail": detail, "kind": "shop"})
+        idx = {"shop:" + x["id"]: n for n, x in enumerate(shops)}
+        sources.sort(key=lambda x: idx.get(x["id"], 999))
         raffles, rsrc = raffle_f.result()
         drawings = [f.result() for f in draw_f]
     sources += rsrc

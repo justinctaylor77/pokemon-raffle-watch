@@ -69,7 +69,7 @@
   function aboutCard() {
     const src = S.sources.map((s) => `<li>${s.ok ? "✅" : "⚠️"} <a href="${esc(safe(s.url))}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="ts">${esc(s.detail)}</span></li>`).join("");
     return `<section class="card"><h2>ℹ️ About this page</h2><ul class="list">
-      <li>Checks ${S.sources.filter((s) => s.kind === "shop").length} card shops' public catalogs every hour. It never signs in, buys, or enters raffles. Every listing links straight to the shop.</li>
+      <li>Checks ${S.sources.filter((s) => s.kind === "shop").length} card shops' public catalogs throughout the day (shops about hourly; raffles each run). It never signs in, buys, or enters raffles. Every listing links straight to the shop.</li>
       <li><b>Rumors and social-media chatter aren't covered.</b> A drawing only shows "Check now" when the retailer's own page mentions an alert set.</li>
       <li>"Near MSRP" means up to about 20% over a reference MSRP (English products only; references are approximate). Prices are before tax and shipping.</li>
       <li>Phone alerts (🔔) cover only: ${(S.alert_sets || []).map((a) => esc((setById[a.set] || {}).name || a.set) + " (" + esc(a.lang) + ")").join(", ")}, plus raffle and drawing changes.</li></ul>

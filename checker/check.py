@@ -410,7 +410,6 @@ def check_drawing(dp, cfg):
 
 
 # ---------------------------------------------------------------- diff + alerts
-# ---------------------------------------------------------------- diff + alerts
 
 def money(x):
     return f"${x:,.2f}" if x is not None else "?"
@@ -502,7 +501,6 @@ def send_ntfy(events, topic, dashboard):
 
 
 # ---------------------------------------------------------------- main
-# ---------------------------------------------------------------- main
 
 def load_prev():
     """Previous state: prefer the live Pages copy (no commits needed), fall back to the repo copy."""
@@ -544,11 +542,40 @@ def main():
         seed = True
     items, sources = [], []
     deadline = time.time() + float(os.environ.get("SHOP_BUDGET_SECONDS", "360"))
+    fresh_sec = float(os.environ.get("SHOP_FRESH_SECONDS", "2700"))  # ~45 min; keep per-shop reads about hourly
+    # Set FORCE_SHOP_REFRESH=1 to re-read every shop even if it was checked recently.
+    force = os.environ.get("FORCE_SHOP_REFRESH", "").lower() in ("1", "true")
+    prev_src = {s["id"]: s for s in (prev or {}).get("sources", [])}
+
+    def shop_age(ps):
+        ts = ps.get("checked_at")
+        if not ts or ps.get("status") != "ok":
+            return None
+        try:
+            return (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))).total_seconds()
+        except Exception:
+            return None
+
+    to_scan = []
+    skipped = 0
+    for s in cfg["shopify_shops"]:
+        ps = prev_src.get("shop:" + s["id"], {})
+        age = shop_age(ps)
+        if not force and not seed and age is not None and age < fresh_sec:
+            its = [dict(i) for i in prev_items if i["shop"] == s["id"] and not i.get("stale")]
+            items += its
+            sources.append({"id": "shop:" + s["id"], "name": s["name"], "url": f"https://{s['domain']}",
+                            "ok": True, "status": "skipped", "kind": "shop",
+                            "checked_at": ps.get("checked_at"),
+                            "detail": f"reused {len(its)} listings checked {int(age // 60)} min ago"})
+            skipped += 1
+        else:
+            to_scan.append(s)
     with cf.ThreadPoolExecutor(6) as ex:
         draw_f = [ex.submit(check_drawing, d, cfg) for d in cfg.get("drawing_pages", [])]
         raffle_f = ex.submit(check_raffles, cfg)
-        shop_f = {s["id"]: ex.submit(scan_shop, s, cfg, deadline) for s in cfg["shopify_shops"]}
-        for s in cfg["shopify_shops"]:
+        shop_f = {s["id"]: ex.submit(scan_shop, s, cfg, deadline) for s in to_scan}
+        for s in to_scan:
             try:
                 its, status, detail = shop_f[s["id"]].result()
             except Exception as e:
@@ -557,10 +584,14 @@ def main():
                 seen = {i["id"] for i in its}
                 its += [dict(i, stale=True) for i in prev_items if i["shop"] == s["id"] and i["id"] not in seen]
             items += its
+            ps = prev_src.get("shop:" + s["id"], {})
             sources.append({"id": "shop:" + s["id"], "name": s["name"], "url": f"https://{s['domain']}",
-                            "ok": status == "ok", "status": status, "detail": detail, "kind": "shop"})
+                            "ok": status == "ok", "status": status, "detail": detail, "kind": "shop",
+                            "checked_at": checked if status == "ok" else ps.get("checked_at")})
         raffles, rsrc = raffle_f.result()
         drawings = [f.result() for f in draw_f]
+    order = {("shop:" + s["id"]): i for i, s in enumerate(cfg["shopify_shops"])}
+    sources.sort(key=lambda src: order.get(src["id"], 1000))
     sources += rsrc
     for d in drawings:
         sources.append({"id": "drawing:" + d["id"], "name": d["name"], "url": d["url"],
@@ -601,6 +632,12 @@ def main():
            "counts": {"items": len(items), "in_stock": sum(i["available"] for i in items)}}
     events = [] if seed else diff(prev, prev_items, cur, items, cfg)
     hist = (prev or {}).get("history", []) if prev else []
+    # Dedupe alerts against recent history so a queued/repeated run, or a stale
+    # Pages read, never sends the same ntfy push twice.
+    def event_key(e):
+        return (e.get("kind"), e.get("url", ""), e.get("title", ""), e.get("text", ""))
+    seen = {event_key(h) for h in hist}
+    events = [e for e in events if event_key(e) not in seen]
     if seed:
         hist = [{"ts": checked, "kind": "seed", "set": "", "title": "Watcher (re)started",
                  "text": f"Tracking {len(items)} listings across {len(langs)} languages", "url": ""}] + hist
@@ -615,7 +652,7 @@ def main():
         json.dump({"last_checked": checked, "items": items}, fh, ensure_ascii=False, separators=(",", ":"))
     send_ntfy(events, os.environ.get("NTFY_TOPIC", "").strip(), os.environ.get("DASHBOARD_URL", ""))
     print(f"items={len(items)} langs={[ (l['id'], l['listings'], len(l['sets'])) for l in langs]} raffles={len(raffles)} "
-          f"events={len(events)} alerts={sum(e['alert'] for e in events)} seed={seed}")
+          f"events={len(events)} alerts={sum(e['alert'] for e in events)} seed={seed} shops_scanned={len(to_scan)} shops_skipped={skipped}")
     for s in sources:
         print(("OK   " if s["ok"] else "WARN ") + s["name"] + ": " + s["detail"])
 

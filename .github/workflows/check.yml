@@ -2,7 +2,9 @@ name: Hourly check
 
 on:
   schedule:
-    - cron: '7 * * * *'   # every hour at :07 (UTC clock; GitHub may start a few minutes late)
+    # Several times an hour at off-peak minutes (UTC). GitHub often delays or
+    # skips a slot; the next one covers the gap. Avoid :00 and :07, which are crowded.
+    - cron: '13,33,53 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,6 +15,8 @@ permissions:
   pages: write
   id-token: write
 
+# Serialize overlapping runs (a late slot plus the next one). Do not cancel the
+# in-flight check — let it finish and deploy, then the queued run starts.
 concurrency:
   group: hourly-check
   cancel-in-progress: false

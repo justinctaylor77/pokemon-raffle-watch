@@ -14,14 +14,14 @@ It costs $0 and runs on GitHub's servers. The repo is public, so GitHub Actions 
 
 ## How it works
 
-1. `.github/workflows/check.yml` runs every hour at :07 UTC (GitHub may start it late) and on **Run workflow** in the Actions tab.
+1. `.github/workflows/check.yml` is scheduled at 13, 33, and 53 minutes past each hour (UTC). GitHub often starts a slot late or skips one; the next slot covers the gap. You can also start a run from the **Actions** tab with **Run workflow**. Overlapping runs are queued (not cancelled). Shops that were read successfully in the last ~45 minutes are skipped so catalogs are still fetched about once an hour; raffles and drawing pages are checked every run.
 2. `checker/check.py` uses the Python standard library only. It does these checks:
    - **Shops:** reads each Shopify shop's public catalog (`/products.json`, 250 products per page). Requests are paced, it backs off on HTTP 429, and it stops a shop that keeps refusing. A run has a 6-minute shop budget and takes about 2–4 minutes in total. A shop that can't be read keeps its last-known listings, marked *stale*, so no false alerts fire.
    - **Classification:** each product is classified by **language** (title words like Japanese/JP, Chinese/S-Chinese/T-Chinese/CN, Korean/KR, plus Japanese-only set names), **set** (aliases in config), and **product type**. Singles, accessories, events and big-box-store exclusives are skipped.
    - **Local raffles:** Gamers Asylum pages are scanned for Google Form links, and each form is checked as open or closed.
    - **Walmart Collectibles Drawing page:** flagged only when the page itself names an alert set.
    - **Pokémon Center UPC pages:** usually bot-blocked, so the dashboard shows "open link to check".
-3. The output is `docs/data/status.json` (summary, sets, raffles, history) and `docs/data/items.json` (all listings). The previous state is read back from the live site, so **nothing is committed each hour** and the dashboard is simply redeployed.
+3. The output is `docs/data/status.json` (summary, sets, raffles, history) and `docs/data/items.json` (all listings). The previous state is read back from the live site, so **nothing is committed on each run** and the dashboard is simply redeployed.
 4. Set logos are cached in `docs/assets/sets/`, downloaded once from the Bulbagarden Archives with `python3 tools/fetch_logos.py`, so the site never hotlinks them. Sets without a logo get a styled placeholder. Product photos come from each shop's listing image.
 
 ## Get the phone alerts
